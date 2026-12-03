@@ -1,0 +1,667 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 2027 v6 (teste) — Verdescola</title>
+<style>
+* { box-sizing:border-box; }
+body { font-family:'Segoe UI',Arial,sans-serif; margin:0; background:#eef1f6; color:#222; }
+header { background:#176437; color:#fff; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+header h1 { margin:0; font-size:18px; }
+.controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+button { padding:7px 12px; border:none; border-radius:5px; cursor:pointer; font-weight:600; }
+.btn-ok { background:#27ae60; color:#fff; }
+.btn-rest { background:#e67e22; color:#fff; }
+.btn-warn2 { background:#9b59b6; color:#fff; }
+.legenda { display:flex; gap:14px; flex-wrap:wrap; padding:10px 22px; background:#fff; border-bottom:1px solid #cfd8e3; font-size:12.5px; }
+.legenda span { display:inline-flex; align-items:center; gap:6px; }
+.sw { width:16px; height:16px; border-radius:3px; border:1px solid #999; display:inline-block; }
+.main { display:flex; gap:18px; padding:18px 22px; align-items:flex-start; }
+.turmas { flex:1; display:flex; flex-wrap:wrap; gap:14px; }
+.card { background:#fff; border:1px solid #cfd8e3; border-radius:10px; padding:12px; box-shadow:0 2px 6px rgba(0,0,0,.07); }
+.card h3 { margin:2px 0 8px; font-size:14px; display:flex; justify-content:space-between; align-items:center; }
+.card .turno { font-weight:400; color:#7f8c8d; font-size:11px; }
+table { border-collapse:collapse; font-size:11px; }
+th,td { border:1px solid #b9c4cf; padding:3px; text-align:left; vertical-align:top; min-width:150px; max-width:210px; }
+th.hora, th.day { background:#dde7f0; font-size:10.5px; }
+.cell { border-radius:4px; padding:4px; }
+.cell .ofi-sel { width:100%; font-size:10.5px; font-weight:600; margin-bottom:3px; }
+.cell select { width:100%; font-size:11px; }
+.eixo-BASE { background:#C8A2C8; }
+.rotina-pi { background:#f6f6f6; border:1px dashed #b9c4cf; border-radius:4px; padding:3px 4px; font-size:10.5px; color:#555; }
+.rotina-pi b { color:#333; font-weight:600; }
+.rotina-pi .sem { color:#9b59b6; font-weight:700; }
+.opc-hint { font-size:9.5px; color:#7d3c98; margin-top:2px; }
+.eixo-CONVIVENCIA { background:#73A186; }
+.eixo-PERTENCIMENTO { background:#8EAADB; }
+.eixo-AMPLIACAO { background:#FFC000; }
+.eixo-EMANCIPACAO { background:#FFFFFF; border:1px solid #999; }
+.intervalo { background:#f2f2f2; text-align:center; font-weight:600; color:#777; letter-spacing:.4px; }
+.conf { outline:2px solid #e74c3c; }
+aside { width:360px; position:sticky; top:14px; }
+.painel { background:#fff; border:1px solid #cfd8e3; border-radius:10px; padding:12px; margin-bottom:14px; box-shadow:0 2px 6px rgba(0,0,0,.07); }
+.painel h2 { margin:0 0 10px; font-size:15px; }
+.sum-line { display:flex; gap:12px; margin-top:8px; font-weight:700; font-size:13px; }
+.cargas { max-height:420px; overflow:auto; }
+.carga-tab { width:100%; border-collapse:collapse; font-size:11.5px; }
+.carga-tab th { text-align:left; font-size:10.5px; color:#666; font-weight:600; padding:3px 4px; border-bottom:2px solid #b9c4cf; }
+.carga-tab td { padding:3px 4px; border-bottom:1px dotted #d0d7df; }
+.carga-tab td.num { text-align:right; white-space:nowrap; }
+.carga-tab th, .carga-tab td { min-width:0; max-width:none; border-left:none; border-right:none; border-top:none; }
+#confLista { font-size:11.5px; max-height:220px; overflow:auto; padding-left:16px; }
+.semed-grid { display:flex; flex-wrap:wrap; gap:10px; }
+.semed-card { background:#fff; border:1px solid #cfd8e3; border-left:5px solid #9b59b6; border-radius:8px; padding:10px 12px; box-shadow:0 1px 4px rgba(0,0,0,.06); min-width:270px; max-width:360px; }
+.semed-card h4 { margin:0 0 6px; font-size:13px; display:flex; justify-content:space-between; align-items:center; }
+.semed-card .meta { font-size:11px; color:#555; margin-bottom:6px; line-height:1.5; }
+.semed-card .livres { font-size:11px; background:#f5f5f5; border-radius:5px; padding:5px 8px; }
+.semed-card .livres b { color:#176437; }
+.semed-card .livres .nenhum { color:#e74c3c; font-weight:600; }
+.semed-card .ofi { font-weight:600; font-size:11.5px; margin-bottom:3px; }
+.semed-dest { outline:3px solid #9b59b6; box-shadow:0 0 0 1px #9b59b6; position:relative; }
+.semed-badge { display:inline-block; font-size:8.5px; font-weight:700; color:#111; border:1px solid #7d3c98; border-radius:3px; padding:1px 4px; margin-bottom:2px; letter-spacing:.3px; }
+.semed-dim { opacity:.38; }
+.semed-dim select { pointer-events:none; }
+.subs { background:#e8f8ee; border:1px dashed #27ae60; color:#1e8449; font-weight:700; text-align:center; border-radius:4px; padding:6px 2px; font-size:11px; letter-spacing:.5px; }
+.indisp { background:#ececec; color:#999; text-align:center; border-radius:4px; padding:6px 2px; font-size:10px; font-style:italic; }
+.ed-resumo { font-size:11.5px; color:#444; margin:-4px 0 8px; line-height:1.6; }
+.ed-resumo b.livre { color:#1e8449; }
+.ed-resumo b.pouco { color:#e74c3c; }
+.tag-opc { font-size:9.5px; background:#f4ecf7; color:#7d3c98; border-radius:3px; padding:1px 5px; margin-left:4px; font-weight:600; }
+.ed-hora-cell { font-size:9.5px; color:#333; opacity:.8; }
+.ed-outros { font-size:10.5px; color:#666; margin-top:6px; }
+.nota-v6 { padding:8px 22px; background:#fffbe6; border-bottom:1px solid #f1c40f; font-size:12px; color:#5d4e00; line-height:1.5; }
+</style></head><body>
+<header>
+  <h1>Grade 2027 — Verdescola <span style="background:#f1c40f;color:#222;font-size:11px;padding:2px 7px;border-radius:4px;margin-left:6px;">v6 · VERSÃO DE TESTE</span> <span style="color:#a9d5b8;font-size:12px">(Primeira Infância, Infância e Adolescência)</span></h1>
+  <div class="controls">
+    <button class="btn-ok" onclick="exportar()">Exportar para Excel</button>
+    <button class="btn-rest" onclick="restaurar()">Restaurar</button>
+  </div>
+</header>
+<div class="legenda">
+  <span><i class="sw" style="background:#C8A2C8"></i> Português e Matemática (base)</span>
+  <span><i class="sw" style="background:#73A186"></i> Convivência</span>
+  <span><i class="sw" style="background:#8EAADB"></i> Pertencimento</span>
+  <span><i class="sw" style="background:#FFC000"></i> Ampliação de direitos</span>
+  <span><i class="sw" style="background:#FFFFFF"></i> Emancipação</span>
+</div>
+<div style="padding:8px 22px;background:#fff;border-bottom:1px solid #cfd8e3;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+  <button id="tabTurmas" class="btn-ok" onclick="mostrarAba('turmas')">Por turma</button>
+  <button id="tabEduc" class="btn-rest" onclick="mostrarAba('educ')">Por educador</button>
+  <button id="tabSemEd" class="btn-warn2" onclick="mostrarAba('semed')">Sem educador</button>
+</div>
+<div class="nota-v6"><b>Versão de teste (v6)</b>, para análise da coordenação. A versão oficial continua sendo a v5.
+  Na aba <b>Por educador</b>, cada educador aparece com a semana inteira: onde dá oficina e os horários livres, marcados como <b>SUBS</b> (livre para substituição ou planejamento).
+  Nos menus de educador aparecem só os educadores livres naquele horário, com o número de horários livres que cada um ainda tem.</div>
+<div class="main">
+  <div class="turmas" id="turmas"></div>
+  <div class="turmas" id="porEducador" style="display:none"></div>
+  <div class="turmas" id="semEdCont" style="display:none;"></div>
+  <aside>
+    <div class="painel">
+      <h2>Conflitos</h2>
+      <div id="confResumo" class="sum-line"></div>
+      <ul id="confLista"></ul>
+    </div>
+    <div class="painel">
+      <h2>Oficinas e horários livres por educador</h2>
+      <div style="font-size:11px;color:#666;margin-bottom:6px;">M = oficinas de manhã | T = oficinas à tarde | <b>Livres</b> = horários SUBS na semana (de 30: 3 de manhã + 3 à tarde por dia, descontando indisponibilidades). Atualiza ao editar.</div>
+      <div class="cargas" id="carga"></div>
+    </div>
+  </aside>
+</div>
+<script>
+const DATA = {"v": "2026-12-03 v6 TESTE (alternativa para a coordenação)", "fonte": "v5 (Rev3daniel + regras da diretoria) + mudanças da v6: Daniel no inglês G6-G9; Julia no inglês G1-G5 e fora da P. Infância; Rafaelle em Português/Comunicação; Davidson em Matemática/Jogos/Xadrez", "dias": ["SEG", "TER", "QUA", "QUI", "SEX"], "eixos": {"BASE": "lilás", "CONVIVENCIA": "verde", "PERTENCIMENTO": "azul", "AMPLIACAO": "amarelo", "EMANCIPACAO": "branco"}, "turmas": [{"key": "P2-A", "segmento": "P. Infancia", "turno": "MATUTINO", "slots": [{"time": "7h30 - 8h30", "start": 450, "end": 510, "ints": [[450, 510]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Entrada + Café", "eds_pref": [], "eds": []}, {"dia": "TER", "rotina": "Entrada+ Café", "eds_pref": ["BRENA"], "eds": ["BRENA"]}, {"dia": "QUA", "rotina": "Entrada+ Café", "eds_pref": [], "eds": []}, {"dia": "QUI", "rotina": "Entrada + Café", "eds_pref": [], "eds": []}, {"dia": "SEX", "rotina": "Entrada+ Café", "eds_pref": ["BRENA"], "eds": ["BRENA"]}]}, {"time": "8h30 - 9h30", "start": 510, "end": 570, "ints": [[510, 570]], "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": [], "nota": "P. Infância"}, {"dia": "TER", "oficina": "Linguagem, Comunicação e Expressão", "eixo": "BASE", "eds": ["BRENA"], "nota": "P. Infância"}, {"dia": "QUA", "oficina": "Consciência Ambiental", "eixo": "PERTENCIMENTO", "eds": [], "nota": "P. Infância"}, {"dia": "QUI", "oficina": "???????", "eixo": "EMANCIPACAO", "eds": [], "nota": "P. Infância — oficina a definir pela coordenação"}, {"dia": "SEX", "oficina": "Jogos, Raciocínio Matemático e Resolução de Problemas", "eixo": "BASE", "eds": ["BRENA"], "nota": "P. Infância"}]}, {"time": "9h30 - 10h00", "start": 570, "end": 600, "ints": [[570, 600]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "TER", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "QUA", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "QUI", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "SEX", "rotina": "Intervalo", "eds_pref": [], "eds": []}]}, {"time": "10h00 - 11h10", "start": 600, "end": 670, "ints": [[600, 670]], "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": "P. Infância"}, {"dia": "TER", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": [], "nota": "P. Infância"}, {"dia": "QUA", "oficina": "Jogos, Raciocínio Matemático e Resolução de Problemas", "eixo": "BASE", "eds": ["BRENA"], "nota": "P. Infância"}, {"dia": "QUI", "oficina": "Linguagem, Comunicação e Expressão", "eixo": "BASE", "eds": ["BRENA"], "nota": "P. Infância"}, {"dia": "SEX", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["BRENA"], "nota": "P. Infância"}]}, {"time": "11h10 - 12h00", "start": 670, "end": 720, "ints": [[670, 720]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Almoço+Soninho", "eds_pref": ["ANANDA"], "eds": ["ANANDA"]}, {"dia": "TER", "rotina": "Almoço+Soninho", "eds_pref": [], "eds": []}, {"dia": "QUA", "rotina": "Almoço+Soninho", "eds_pref": ["BRENA"], "eds": ["BRENA"]}, {"dia": "QUI", "rotina": "Almoço+Soninho", "eds_pref": ["BRENA"], "eds": ["BRENA"]}, {"dia": "SEX", "rotina": "Almoço+Soninho", "eds_pref": ["BRENA"], "eds": ["BRENA"]}]}]}, {"key": "P2-B", "segmento": "P. Infancia", "turno": "MATUTINO", "slots": [{"time": "7h30 - 8h30", "start": 450, "end": 510, "ints": [[450, 510]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Entrada + Café", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "TER", "rotina": "Entrada + Café", "eds_pref": [], "eds": []}, {"dia": "QUA", "rotina": "Entrada + Café", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "QUI", "rotina": "Entrada+ Café", "eds_pref": [], "eds": []}, {"dia": "SEX", "rotina": "Entrada + Café", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}]}, {"time": "8h30 - 9h30", "start": 510, "end": 570, "ints": [[510, 570]], "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Linguagem, Comunicação e Expressão", "eixo": "BASE", "eds": ["NISQUELE"], "nota": "P. Infância"}, {"dia": "TER", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": [], "nota": "P. Infância"}, {"dia": "QUA", "oficina": "Jogos, Raciocínio Matemático e Resolução de Problemas", "eixo": "BASE", "eds": ["NISQUELE"], "nota": "P. Infância"}, {"dia": "QUI", "oficina": "Consciência Ambiental", "eixo": "PERTENCIMENTO", "eds": [], "nota": "P. Infância"}, {"dia": "SEX", "oficina": "Jogos, Raciocínio Matemático e Resolução de Problemas", "eixo": "BASE", "eds": ["NISQUELE"], "nota": "P. Infância"}]}, {"time": "9h30 - 10h00", "start": 570, "end": 600, "ints": [[570, 600]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Intervalo", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "TER", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "QUA", "rotina": "Intervalo", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "QUI", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "SEX", "rotina": "Intervalo", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}]}, {"time": "10h00 - 11h10", "start": 600, "end": 670, "ints": [[600, 670]], "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "???????", "eixo": "EMANCIPACAO", "eds": [], "nota": "P. Infância — oficina a definir pela coordenação"}, {"dia": "TER", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": "P. Infância"}, {"dia": "QUA", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": [], "nota": "P. Infância"}, {"dia": "QUI", "oficina": "Linguagem, Comunicação e Expressão", "eixo": "BASE", "eds": ["NISQUELE"], "nota": "P. Infância"}, {"dia": "SEX", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["NISQUELE"], "nota": "P. Infância"}]}, {"time": "11h10 - 12h00", "start": 670, "end": 720, "ints": [[670, 720]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Almoço+Soninho", "eds_pref": [], "eds": []}, {"dia": "TER", "rotina": "Almoço+Soninho", "eds_pref": ["ANANDA"], "eds": ["ANANDA"]}, {"dia": "QUA", "rotina": "Almoço+Soninho", "eds_pref": [], "eds": []}, {"dia": "QUI", "rotina": "Almoço+Soninho", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "SEX", "rotina": "Almoço+Soninho", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}]}]}, {"key": "P1-A", "segmento": "P. Infancia", "turno": "VESPERTINO", "slots": [{"time": "13h00 - 14h00", "start": 780, "end": 840, "ints": [[780, 840]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Soninho+Escovação", "eds_pref": ["NISQUELE"], "eds": []}, {"dia": "TER", "rotina": "Soninho+Escovação", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "QUA", "rotina": "Soninho+Escovação", "eds_pref": [], "eds": []}, {"dia": "QUI", "rotina": "Soninho+Escovação", "eds_pref": ["NISQUELE"], "eds": []}, {"dia": "SEX", "rotina": "Soninho+Escovação", "eds_pref": ["NISQUELE"], "eds": []}]}, {"time": "14h00 - 15h30", "start": 840, "end": 930, "ints": [[840, 870], [900, 930]], "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Linguagem, Comunicação e Expressão", "eixo": "BASE", "eds": ["BRENA"], "nota": "P. Infância"}, {"dia": "TER", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": [], "nota": "P. Infância"}, {"dia": "QUA", "oficina": "Consciência Ambiental", "eixo": "PERTENCIMENTO", "eds": [], "nota": "P. Infância"}, {"dia": "QUI", "oficina": "Jogos, Raciocínio Matemático e Resolução de Problemas", "eixo": "BASE", "eds": ["BRENA"], "nota": "P. Infância"}, {"dia": "SEX", "oficina": "Jogos, Raciocínio Matemático e Resolução de Problemas", "eixo": "BASE", "eds": ["BRENA"], "nota": "P. Infância"}]}, {"time": "14h30 - 15h00", "start": 870, "end": 900, "ints": [[870, 900]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "TER", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "QUA", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "QUI", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "SEX", "rotina": "Intervalo", "eds_pref": [], "eds": []}]}, {"time": "15h30 - 16h40", "start": 930, "end": 1000, "ints": [[930, 1000]], "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": [], "nota": "P. Infância"}, {"dia": "TER", "oficina": "Linguagem, Comunicação e Expressão", "eixo": "BASE", "eds": ["BRENA"], "nota": "P. Infância"}, {"dia": "QUA", "oficina": "???????", "eixo": "EMANCIPACAO", "eds": [], "nota": "P. Infância — oficina a definir pela coordenação"}, {"dia": "QUI", "oficina": "???????", "eixo": "EMANCIPACAO", "eds": [], "nota": "P. Infância — oficina a definir pela coordenação"}, {"dia": "SEX", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["BRENA"], "nota": "P. Infância"}]}, {"time": "16h40 - 17h00", "start": 1000, "end": 1020, "ints": [[1000, 1020]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Saída", "eds_pref": [], "eds": []}, {"dia": "TER", "rotina": "Saída", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "QUA", "rotina": "Saída", "eds_pref": [], "eds": []}, {"dia": "QUI", "rotina": "Saída", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "SEX", "rotina": "Saída", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}]}]}, {"key": "P1-B", "segmento": "P. Infancia", "turno": "VESPERTINO", "slots": [{"time": "13h00 - 14h00", "start": 780, "end": 840, "ints": [[780, 840]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Soninho+Escovação", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "TER", "rotina": "Soninho+Escovação", "eds_pref": [], "eds": []}, {"dia": "QUA", "rotina": "Soninho+Escovação", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "QUI", "rotina": "Soninho+Escovação", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "SEX", "rotina": "Soninho+Escovação", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}]}, {"time": "14h00 - 15h30", "start": 840, "end": 930, "ints": [[840, 870], [900, 930]], "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Linguagem, Comunicação e Expressão", "eixo": "BASE", "eds": ["NISQUELE"], "nota": "P. Infância"}, {"dia": "TER", "oficina": "???????", "eixo": "EMANCIPACAO", "eds": [], "nota": "P. Infância — oficina a definir pela coordenação"}, {"dia": "QUA", "oficina": "Jogos, Raciocínio Matemático e Resolução de Problemas", "eixo": "BASE", "eds": ["NISQUELE"], "nota": "P. Infância"}, {"dia": "QUI", "oficina": "Linguagem, Comunicação e Expressão", "eixo": "BASE", "eds": ["NISQUELE"], "nota": "P. Infância"}, {"dia": "SEX", "oficina": "Jogos, Raciocínio Matemático e Resolução de Problemas", "eixo": "BASE", "eds": ["NISQUELE"], "nota": "P. Infância"}]}, {"time": "14h30 - 15h00", "start": 870, "end": 900, "ints": [[870, 900]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Intervalo", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "TER", "rotina": "Intervalo", "eds_pref": [], "eds": []}, {"dia": "QUA", "rotina": "Intervalo", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "QUI", "rotina": "Intervalo", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "SEX", "rotina": "Intervalo", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}]}, {"time": "15h30 - 16h40", "start": 930, "end": 1000, "ints": [[930, 1000]], "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "???????", "eixo": "EMANCIPACAO", "eds": [], "nota": "P. Infância — oficina a definir pela coordenação"}, {"dia": "TER", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": [], "nota": "P. Infância"}, {"dia": "QUA", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["NISQUELE"], "nota": "P. Infância"}, {"dia": "QUI", "oficina": "Consciência Ambiental", "eixo": "PERTENCIMENTO", "eds": [], "nota": "P. Infância"}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": [], "nota": "P. Infância"}]}, {"time": "16h40 - 17h00", "start": 1000, "end": 1020, "ints": [[1000, 1020]], "tipo": "rotina_pi", "row": [{"dia": "SEG", "rotina": "Saída", "eds_pref": [], "eds": []}, {"dia": "TER", "rotina": "Saída", "eds_pref": [], "eds": []}, {"dia": "QUA", "rotina": "Saída", "eds_pref": ["NISQUELE"], "eds": ["NISQUELE"]}, {"dia": "QUI", "rotina": "Saída", "eds_pref": [], "eds": []}, {"dia": "SEX", "rotina": "Saída", "eds_pref": [], "eds": []}]}]}, {"key": "G1-A", "segmento": "Infancia", "turno": "MATUTINO", "slots": [{"time": "7h50 - 8h40", "start": 470, "end": 520, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}, {"dia": "TER", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["ISADORA"], "nota": ""}, {"dia": "QUA", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUI", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "SEX", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["ISADORA"], "nota": ""}], "ints": [[470, 520]]}, {"time": "8h40 - 9h30", "start": 520, "end": 570, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}, {"dia": "TER", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}, {"dia": "QUA", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUI", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "SEX", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}], "ints": [[520, 570]]}, {"time": "9h30 - 10h20", "start": 570, "end": 620, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}, {"dia": "TER", "oficina": "Corpo e movimento", "eixo": "CONVIVENCIA", "eds": ["MARIA"], "nota": ""}, {"dia": "QUA", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}, {"dia": "QUI", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}], "ints": [[570, 620]]}, {"time": "10h20 - 10h40", "start": 620, "end": 640, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[620, 640]]}, {"time": "10h40 - 11h00", "start": 640, "end": 660, "tipo": "rotina", "row": [{"dia": "SEG", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["NISQUELE"], "nota": ""}, {"dia": "QUA", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["NISQUELE"], "nota": ""}, {"dia": "SEX", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["NISQUELE"], "nota": ""}], "ints": [[640, 660]]}]}, {"key": "G1-B", "segmento": "Infancia", "turno": "MATUTINO", "slots": [{"time": "7h50 - 8h40", "start": 470, "end": 520, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}, {"dia": "TER", "oficina": "Plantando Conexões", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "QUA", "oficina": "Corpo e movimento", "eixo": "CONVIVENCIA", "eds": ["MARIA"], "nota": ""}, {"dia": "QUI", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}], "ints": [[470, 520]]}, {"time": "8h40 - 9h30", "start": 520, "end": 570, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["ISADORA"], "nota": ""}, {"dia": "TER", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "QUA", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}, {"dia": "QUI", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}], "ints": [[520, 570]]}, {"time": "9h30 - 10h20", "start": 570, "end": 620, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}, {"dia": "TER", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["ISADORA"], "nota": ""}, {"dia": "QUA", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUI", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "SEX", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}], "ints": [[570, 620]]}, {"time": "10h20 - 10h40", "start": 620, "end": 640, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[620, 640]]}, {"time": "10h40 - 11h00", "start": 640, "end": 660, "tipo": "rotina", "row": [{"dia": "SEG", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["NISQUELE"], "nota": ""}, {"dia": "QUA", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["NISQUELE"], "nota": ""}, {"dia": "SEX", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["NISQUELE"], "nota": ""}], "ints": [[640, 660]]}]}, {"key": "G2-A", "segmento": "Infancia", "turno": "MATUTINO", "slots": [{"time": "7h50 - 8h40", "start": 470, "end": 520, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "TER", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}, {"dia": "QUA", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "QUI", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "SEX", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}], "ints": [[470, 520]]}, {"time": "8h40 - 9h30", "start": 520, "end": 570, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "TER", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}, {"dia": "QUA", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "QUI", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "SEX", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}], "ints": [[520, 570]]}, {"time": "9h30 - 10h20", "start": 570, "end": 620, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "TER", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUA", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUI", "oficina": "Inventar e Criar", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}, {"dia": "SEX", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": [], "nota": ""}], "ints": [[570, 620]]}, {"time": "10h20 - 10h40", "start": 620, "end": 640, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[620, 640]]}, {"time": "10h40 - 11h00", "start": 640, "end": 660, "tipo": "rotina", "row": [{"dia": "SEG", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARIA"], "nota": ""}, {"dia": "TER", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUA", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUI", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARIA"], "nota": ""}, {"dia": "SEX", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARIA"], "nota": ""}], "ints": [[640, 660]]}]}, {"key": "G2-B", "segmento": "Infancia", "turno": "MATUTINO", "slots": [{"time": "7h50 - 8h40", "start": 470, "end": 520, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "TER", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}, {"dia": "QUA", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUI", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}, {"dia": "SEX", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["MARCELA"], "nota": ""}], "ints": [[470, 520]]}, {"time": "8h40 - 9h30", "start": 520, "end": 570, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "TER", "oficina": "Inventar e Criar", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}, {"dia": "QUA", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUI", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}, {"dia": "SEX", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}], "ints": [[520, 570]]}, {"time": "9h30 - 10h20", "start": 570, "end": 620, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["MARCELA"], "nota": ""}, {"dia": "TER", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "QUA", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}, {"dia": "QUI", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "SEX", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}], "ints": [[570, 620]]}, {"time": "10h20 - 10h40", "start": 620, "end": 640, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[620, 640]]}, {"time": "10h40 - 11h00", "start": 640, "end": 660, "tipo": "rotina", "row": [{"dia": "SEG", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARCELA"], "nota": ""}, {"dia": "TER", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARIA"], "nota": ""}, {"dia": "QUA", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARIA"], "nota": ""}, {"dia": "QUI", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARIA"], "nota": ""}, {"dia": "SEX", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARCELA"], "nota": ""}], "ints": [[640, 660]]}]}, {"key": "G3-A", "segmento": "Infancia", "turno": "MATUTINO", "slots": [{"time": "7h50 - 8h40", "start": 470, "end": 520, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}, {"dia": "TER", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUA", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}, {"dia": "QUI", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}, {"dia": "SEX", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}], "ints": [[470, 520]]}, {"time": "8h40 - 9h30", "start": 520, "end": 570, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}, {"dia": "TER", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUA", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}, {"dia": "QUI", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}, {"dia": "SEX", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}], "ints": [[520, 570]]}, {"time": "9h30 - 10h20", "start": 570, "end": 620, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": ""}, {"dia": "TER", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["DEBORA"], "nota": ""}, {"dia": "QUA", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": ""}, {"dia": "QUI", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["DEBORA"], "nota": ""}, {"dia": "SEX", "oficina": "Artes Plásticas", "eixo": "PERTENCIMENTO", "eds": ["MARIA"], "nota": ""}], "ints": [[570, 620]]}, {"time": "10h20 - 10h40", "start": 620, "end": 640, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[620, 640]]}, {"time": "10h40 - 11h00", "start": 640, "end": 660, "tipo": "rotina", "row": [{"dia": "SEG", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MARIA"], "nota": ""}, {"dia": "TER", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["DEBORA"], "nota": ""}, {"dia": "QUA", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MILENA"], "nota": ""}, {"dia": "QUI", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["DEBORA"], "nota": ""}, {"dia": "SEX", "oficina": "Escovação+saída", "eixo": "OUTRO", "eds": ["MILENA"], "nota": ""}], "ints": [[640, 660]]}]}, {"key": "G3-B", "segmento": "Infancia", "turno": "VESPERTINO", "slots": [{"time": "13h50 - 14h50", "start": 830, "end": 890, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Artes Plásticas", "eixo": "PERTENCIMENTO", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["ISADORA"], "nota": ""}, {"dia": "QUA", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["ISADORA"], "nota": ""}, {"dia": "SEX", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": [], "nota": ""}], "ints": [[830, 890]]}, {"time": "14h50 - 15h10", "start": 890, "end": 910, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[890, 910]]}, {"time": "15h10 - 16h00", "start": 910, "end": 960, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}, {"dia": "TER", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUA", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}, {"dia": "QUI", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}], "ints": [[910, 960]]}, {"time": "16h00 - 17h00", "start": 960, "end": 1020, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}, {"dia": "TER", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUA", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["ISADORA"], "nota": ""}, {"dia": "QUI", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}], "ints": [[960, 1020]]}]}, {"key": "G4-A", "segmento": "Infancia", "turno": "VESPERTINO", "slots": [{"time": "13h50 - 14h50", "start": 830, "end": 890, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "TER", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "QUA", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}, {"dia": "QUI", "oficina": "Corpo e movimento - Teatro", "eixo": "CONVIVENCIA", "eds": ["PAMELA"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["ANANDA"], "nota": ""}], "ints": [[830, 890]]}, {"time": "14h50 - 15h10", "start": 890, "end": 910, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[890, 910]]}, {"time": "15h10 - 16h00", "start": 910, "end": 960, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "TER", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUA", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUI", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "SEX", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}], "ints": [[910, 960]]}, {"time": "16h00 - 17h00", "start": 960, "end": 1020, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "TER", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUA", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUI", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "SEX", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["MARCELA"], "nota": ""}], "ints": [[960, 1020]]}]}, {"key": "G4-B", "segmento": "Infancia", "turno": "VESPERTINO", "slots": [{"time": "13h50 - 14h50", "start": 830, "end": 890, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "TER", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUA", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUI", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "SEX", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}], "ints": [[830, 890]]}, {"time": "14h50 - 15h10", "start": 890, "end": 910, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[890, 910]]}, {"time": "15h10 - 16h00", "start": 910, "end": 960, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["MARCELA"], "nota": ""}, {"dia": "TER", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "QUA", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUI", "oficina": "Corpo e movimento - Teatro", "eixo": "CONVIVENCIA", "eds": ["PAMELA"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": ""}], "ints": [[910, 960]]}, {"time": "16h00 - 17h00", "start": 960, "end": 1020, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["MARCELA"], "nota": ""}, {"dia": "TER", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["MILENA"], "nota": ""}, {"dia": "QUA", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["MARCELA"], "nota": ""}, {"dia": "QUI", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": ""}], "ints": [[960, 1020]]}]}, {"key": "G5-A", "segmento": "Infancia", "turno": "VESPERTINO", "slots": [{"time": "13h50 - 14h50", "start": 830, "end": 890, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": "* Manter 2 por causa da Baleia Verde\n*Por 2 pra desplugado - obs a finalidade"}, {"dia": "TER", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "QUA", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": "* Manter 2 por causa da Baleia Verde\n*Por 2 pra desplugado - obs a finalidade"}, {"dia": "QUI", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "SEX", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": "* Manter 2 por causa da Baleia Verde\n*Por 2 pra desplugado - obs a finalidade"}], "ints": [[830, 890]]}, {"time": "14h50 - 15h10", "start": 890, "end": 910, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[890, 910]]}, {"time": "15h10 - 16h00", "start": 910, "end": 960, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "TER", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": ""}, {"dia": "QUA", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["DEBORA"], "nota": "* Manter 2 por causa da Baleia Verde\n*Por 2 pra desplugado - obs a finalidade"}, {"dia": "QUI", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}, {"dia": "SEX", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}], "ints": [[910, 960]]}, {"time": "16h00 - 17h00", "start": 960, "end": 1020, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "TER", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": ""}, {"dia": "QUA", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}, {"dia": "QUI", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["DEBORA"], "nota": "* Manter 2 por causa da Baleia Verde\n*Por 2 pra desplugado - obs a finalidade"}, {"dia": "SEX", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}], "ints": [[960, 1020]]}]}, {"key": "G5-B", "segmento": "Infancia", "turno": "VESPERTINO", "slots": [{"time": "13h50 - 14h50", "start": 830, "end": 890, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}, {"dia": "TER", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["DEBORA"], "nota": ""}, {"dia": "QUI", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}, {"dia": "SEX", "oficina": "Semeando Valores", "eixo": "CONVIVENCIA", "eds": ["DEBORA"], "nota": ""}], "ints": [[830, 890]]}, {"time": "14h50 - 15h10", "start": 890, "end": 910, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[890, 910]]}, {"time": "15h10 - 16h00", "start": 910, "end": 960, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": ""}, {"dia": "TER", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}, {"dia": "QUA", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "QUI", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "SEX", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": ""}], "ints": [[910, 960]]}, {"time": "16h00 - 17h00", "start": 960, "end": 1020, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": ""}, {"dia": "TER", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["DEBORA"], "nota": ""}, {"dia": "QUA", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "QUI", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["JULIA DUARTE"], "nota": ""}, {"dia": "SEX", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": ""}], "ints": [[960, 1020]]}]}, {"key": "G8A", "segmento": "ADOLESCENCIA", "turno": "MATUTINO", "slots": [{"time": "7h50 - 8h40", "start": 470, "end": 520, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "TER", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "QUA", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": "Canoagem no SEGUNDO SEMESTRE - 15 PARTICIPANTES"}, {"dia": "QUI", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": "Canoagem no SEGUNDO SEMESTRE - 15 PARTICIPANTES"}, {"dia": "SEX", "oficina": "Cidadania e Participação no mundo digital", "eixo": "EMANCIPACAO", "eds": [], "nota": "Canoagem no SEGUNDO SEMESTRE - 15 PARTICIPANTES"}], "ints": [[470, 520]]}, {"time": "8h40 - 9h30", "start": 520, "end": 570, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": "Canoagem no SEGUNDO SEMESTRE - 15 PARTICIPANTES"}, {"dia": "TER", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": ""}, {"dia": "QUI", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": "", "gemea": "G8A+G8B"}], "ints": [[520, 570]]}, {"time": "9h30 - 9h50", "start": 570, "end": 590, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[570, 590]]}, {"time": "9h50 - 11h00", "start": 590, "end": 660, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": "Canoagem no SEGUNDO SEMESTRE - 15 PARTICIPANTES"}, {"dia": "TER", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": ""}, {"dia": "QUI", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": "", "gemea": "G8A+G8B"}], "ints": [[590, 660]]}]}, {"key": "G8B", "segmento": "ADOLESCENCIA", "turno": "MATUTINO", "slots": [{"time": "7h50 - 8h40", "start": 470, "end": 520, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": "Canoagem no SEGUNDO SEMESTRE - 15 PARTICIPANTES"}, {"dia": "TER", "oficina": "Cidadania e Participação no mundo digital", "eixo": "EMANCIPACAO", "eds": [], "nota": "Canoagem no SEGUNDO SEMESTRE - 15 PARTICIPANTES"}, {"dia": "QUA", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": ""}, {"dia": "QUI", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": "Canoagem no SEGUNDO SEMESTRE - 15 PARTICIPANTES"}, {"dia": "SEX", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": ""}], "ints": [[470, 520]]}, {"time": "8h40 - 9h30", "start": 520, "end": 570, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": [], "nota": "Canoagem no SEGUNDO SEMESTRE - 15 PARTICIPANTES"}, {"dia": "TER", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["RAFAELLE"], "nota": ""}, {"dia": "QUA", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "QUI", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["CLEVERSON"], "nota": "", "gemea": "G8A+G8B"}], "ints": [[520, 570]]}, {"time": "9h30 - 9h50", "start": 570, "end": 590, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[570, 590]]}, {"time": "9h50 - 11h00", "start": 590, "end": 660, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": [], "nota": "Canoagem no SEGUNDO SEMESTRE - 15 PARTICIPANTES"}, {"dia": "TER", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["RAFAELLE"], "nota": ""}, {"dia": "QUA", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}, {"dia": "QUI", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": ""}, {"dia": "SEX", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["CLEVERSON"], "nota": "", "gemea": "G8A+G8B"}], "ints": [[590, 660]]}]}, {"key": "G9-A", "segmento": "ADOLESCENCIA", "turno": "MATUTINO", "slots": [{"time": "7h50 - 8h40", "start": 470, "end": 520, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": "canoagem segunda ou sexta, lembrar de não ser no msm dia do esporte"}, {"dia": "TER", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": "canoagem segunda ou sexta, lembrar de não ser no msm dia do esporte"}, {"dia": "QUA", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": "canoagem segunda ou sexta, lembrar de não ser no msm dia do esporte"}, {"dia": "QUI", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": ""}, {"dia": "SEX", "oficina": "CANOAGEM", "eixo": "EMANCIPACAO", "eds": [], "nota": "canoagem segunda ou sexta, lembrar de não ser no msm dia do esporte", "fixo": ["SEX", 0]}], "ints": [[470, 520]]}, {"time": "8h40 - 9h30", "start": 520, "end": 570, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Construindo a própria trajetória", "eixo": "EMANCIPACAO", "eds": ["LETICIA REINA"], "nota": ""}, {"dia": "TER", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": ""}, {"dia": "QUA", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": "", "fixo": ["QUA", 1]}, {"dia": "QUI", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": ""}, {"dia": "SEX", "oficina": "CANOAGEM", "eixo": "EMANCIPACAO", "eds": [], "nota": "", "fixo": ["SEX", 1]}], "ints": [[520, 570]]}, {"time": "9h30 - 9h50", "start": 570, "end": 590, "tipo": "intervalo", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[570, 590]]}, {"time": "9h50 - 11h00", "start": 590, "end": 660, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["RAFAELLE"], "nota": "canoagem segunda ou sexta, lembrar de não ser no msm dia do esporte"}, {"dia": "TER", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": ""}, {"dia": "QUA", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["CLEVERSON"], "nota": "", "fixo": ["QUA", 2]}, {"dia": "QUI", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["RAFAELLE"], "nota": ""}, {"dia": "SEX", "oficina": "CANOAGEM", "eixo": "EMANCIPACAO", "eds": [], "nota": "", "fixo": ["SEX", 2]}], "ints": [[590, 660]]}]}, {"key": "G6-A", "segmento": "ADOLESCENCIA", "turno": "VESPERTINO", "slots": [{"time": "13h50 - 14h20", "start": 800, "end": 830, "tipo": "almoco", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[800, 830]]}, {"time": "14h20 - 15h30", "start": 830, "end": 930, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": "dividir com fotografia"}, {"dia": "TER", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": ""}, {"dia": "QUA", "oficina": "Jogos Estratégias e desafios", "eixo": "CONVIVENCIA", "eds": [], "nota": "SEMESTRAL ENTRE EXPRESSÃO Artistica E territorio"}, {"dia": "QUI", "oficina": "Comunicação Expressão e participação", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": "SEMESTRAL ENTRE EXPRESSÃO Artistica E territorio"}, {"dia": "SEX", "oficina": "XADREZ* PROJETO MAKER?", "eixo": "EMANCIPACAO", "eds": [], "nota": "SEMESTRAL ENTRE EXPRESSÃO Artistica E territorio"}], "ints": [[830, 930]]}, {"time": "15h30 - 16h15", "start": 930, "end": 975, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Voz da vila", "eixo": "AMPLIACAO", "eds": [], "nota": "dividir com fotografia"}, {"dia": "TER", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": "SEMESTRAL ENTRE EXPRESSÃO Artistica E territorio"}, {"dia": "QUA", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["RAFAELLE"], "nota": ""}, {"dia": "QUI", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": "", "gemea": "G6-A+G6-B"}, {"dia": "SEX", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": "dividir com fotografia"}], "ints": [[930, 975]]}, {"time": "16h15 - 17h00", "start": 975, "end": 1020, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Voz da vila", "eixo": "AMPLIACAO", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": "SEMESTRAL ENTRE EXPRESSÃO Artistica E territorio"}, {"dia": "QUA", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["RAFAELLE"], "nota": "dividir com fotografia"}, {"dia": "QUI", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": "dividir com fotografia", "gemea": "G6-A+G6-B"}, {"dia": "SEX", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": ""}], "ints": [[975, 1020]]}]}, {"key": "G6-B", "segmento": "ADOLESCENCIA", "turno": "VESPERTINO", "slots": [{"time": "13h50 - 14h20", "start": 800, "end": 830, "tipo": "almoco", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[800, 830]]}, {"time": "14h20 - 15h30", "start": 830, "end": 930, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Comunicação Expressão e participação", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": "SEMESTRAL ENTRE EXPRESSÃO E territorio"}, {"dia": "TER", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": "SEMESTRAL ENTRE EXPRESSÃO E territorio"}, {"dia": "QUA", "oficina": "Jogos Estratégias e desafios", "eixo": "CONVIVENCIA", "eds": ["DAVIDSON"], "nota": "SEMESTRAL ENTRE EXPRESSÃO E territorio"}, {"dia": "QUI", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": "SEMESTRAL ENTRE EXPRESSÃO E territorio"}, {"dia": "SEX", "oficina": "XADREZ* PROJETO MAKER?", "eixo": "EMANCIPACAO", "eds": ["DAVIDSON"], "nota": "SEMESTRAL ENTRE EXPRESSÃO E territorio"}], "ints": [[830, 930]]}, {"time": "15h30 - 16h15", "start": 930, "end": 975, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": ""}, {"dia": "TER", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": ""}, {"dia": "QUA", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["CLEVERSON"], "nota": "", "gemea": "G6-A+G6-B"}, {"dia": "SEX", "oficina": "Voz da vila", "eixo": "AMPLIACAO", "eds": [], "nota": ""}], "ints": [[930, 975]]}, {"time": "16h15 - 17h00", "start": 975, "end": 1020, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": "dividir com fotografia"}, {"dia": "TER", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": "dividir com fotografia"}, {"dia": "QUA", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": [], "nota": "dividir com fotografia"}, {"dia": "QUI", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["CLEVERSON"], "nota": "dividir com fotografia", "gemea": "G6-A+G6-B"}, {"dia": "SEX", "oficina": "Voz da vila", "eixo": "AMPLIACAO", "eds": [], "nota": "dividir com fotografia"}], "ints": [[975, 1020]]}]}, {"key": "G7-A", "segmento": "ADOLESCENCIA", "turno": "VESPERTINO", "slots": [{"time": "13h50 - 14h20", "start": 800, "end": 830, "tipo": "almoco", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[800, 830]]}, {"time": "14h20 - 15h30", "start": 830, "end": 930, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Jogos Estratégias e desafios", "eixo": "CONVIVENCIA", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": ""}, {"dia": "QUA", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": "", "gemea": "G7-A+G7-B"}, {"dia": "QUI", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["SERGIO"], "nota": "", "gemea": "G7-A+G7-B"}, {"dia": "SEX", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": "SEMESTRAL ENTRE CANOAGEM"}], "ints": [[830, 930]]}, {"time": "15h30 - 16h15", "start": 930, "end": 975, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["RAFAELLE"], "nota": "SEMESTRAL ENTRE CANOAGEM"}, {"dia": "TER", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": "SEMESTRAL ENTRE CANOAGEM"}, {"dia": "QUA", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": "SEMESTRAL ENTRE CANOAGEM"}, {"dia": "QUI", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": ""}, {"dia": "SEX", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": "SEMESTRAL ENTRE CANOAGEM"}], "ints": [[930, 975]]}, {"time": "16h15 - 17h00", "start": 975, "end": 1020, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["RAFAELLE"], "nota": ""}, {"dia": "TER", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": ""}, {"dia": "QUA", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": ["DAVIDSON"], "nota": ""}, {"dia": "QUI", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": ""}, {"dia": "SEX", "oficina": "Expressão Artística e Comunitária", "eixo": "PERTENCIMENTO", "eds": ["PAMELA"], "nota": ""}], "ints": [[975, 1020]]}]}, {"key": "G7-B", "segmento": "ADOLESCENCIA", "turno": "VESPERTINO", "slots": [{"time": "13h50 - 14h20", "start": 800, "end": 830, "tipo": "almoco", "row": [{"dia": "SEG", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUA", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "QUI", "oficina": "", "eixo": "", "eds": [], "nota": ""}, {"dia": "SEX", "oficina": "", "eixo": "", "eds": [], "nota": ""}], "ints": [[800, 830]]}, {"time": "14h20 - 15h30", "start": 830, "end": 930, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Jogos Estratégias e desafios", "eixo": "CONVIVENCIA", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["RAFAELLE"], "nota": ""}, {"dia": "QUA", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["CLEVERSON"], "nota": "", "gemea": "G7-A+G7-B"}, {"dia": "QUI", "oficina": "Habilidades Motoras e Esportes", "eixo": "CONVIVENCIA", "eds": ["CLEVERSON"], "nota": "", "gemea": "G7-A+G7-B"}, {"dia": "SEX", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": ""}], "ints": [[830, 930]]}, {"time": "15h30 - 16h15", "start": 930, "end": 975, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": [], "nota": "SEMESTRAL COM EXPRESSAO ARTISTICA"}, {"dia": "TER", "oficina": "Língua Portuguesa: Fundamentos, textos e sentidos", "eixo": "BASE", "eds": ["RAFAELLE"], "nota": "SEMESTRAL COM EXPRESSAO ARTISTICA"}, {"dia": "QUA", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": "SEMESTRAL COM EXPRESSAO ARTISTICA"}, {"dia": "QUI", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": "SEMESTRAL COM EXPRESSAO ARTISTICA"}, {"dia": "SEX", "oficina": "CANOAGEM", "eixo": "EMANCIPACAO", "eds": [], "nota": "SEMESTRAL COM EXPRESSAO ARTISTICA"}], "ints": [[930, 975]]}, {"time": "16h15 - 17h00", "start": 975, "end": 1020, "tipo": "oficinas", "row": [{"dia": "SEG", "oficina": "Matemática: Fundamentos e Resolução de Problemas", "eixo": "BASE", "eds": [], "nota": ""}, {"dia": "TER", "oficina": "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "eixo": "AMPLIACAO", "eds": ["RAFAELLE"], "nota": ""}, {"dia": "QUA", "oficina": "Inglês e Novas Culturas", "eixo": "AMPLIACAO", "eds": ["DANIEL"], "nota": ""}, {"dia": "QUI", "oficina": "Territorio Meio Ambiente e Comunidade", "eixo": "PERTENCIMENTO", "eds": ["DENNIS"], "nota": ""}, {"dia": "SEX", "oficina": "CANOAGEM", "eixo": "EMANCIPACAO", "eds": [], "nota": ""}], "ints": [[975, 1020]]}]}]};
+const EDUC = ["ANANDA", "BRENA", "CLEVERSON", "DANIEL", "DAVIDSON", "DEBORA", "DENNIS", "ISADORA", "JULIA DUARTE", "LETICIA REINA", "MARCELA", "MARIA", "MILENA", "NISQUELE", "PAMELA", "RAFAELLE", "SERGIO"];
+const EIXOS = {"BASE": "lilás", "CONVIVENCIA": "verde", "PERTENCIMENTO": "azul", "AMPLIACAO": "amarelo", "EMANCIPACAO": "branco"};
+const OFICINAS = ["Jogos, Raciocínio Matemático e Resolução de Problemas", "Linguagem, Comunicação e Expressão", "Língua Portuguesa: Fundamentos, textos e sentidos", "Matemática: Fundamentos e Resolução de Problemas", "Corpo e movimento", "Corpo e movimento - Teatro", "Habilidades Motoras e Esportes", "Jogos Estratégias e desafios", "Semeando Valores", "Artes Plásticas", "Consciência Ambiental", "Expressão Artística e Comunitária", "Inventar e Criar", "Plantando Conexões", "Territorio Meio Ambiente e Comunidade", "Comunicação Expressão e participação", "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro", "Inglês e Novas Culturas", "Voz da vila", "???????", "CANOAGEM", "Cidadania e Participação no mundo digital", "Construindo a própria trajetória", "XADREZ* PROJETO MAKER?", "Escovação+saída"];
+const EIXO_OFICINA = {"Inglês e Novas Culturas": "AMPLIACAO", "Linguagem, Comunicação e Expressão": "BASE", "Consciência Ambiental": "PERTENCIMENTO", "???????": "EMANCIPACAO", "Jogos, Raciocínio Matemático e Resolução de Problemas": "BASE", "Habilidades Motoras e Esportes": "CONVIVENCIA", "Expressão Artística e Comunitária": "PERTENCIMENTO", "Semeando Valores": "CONVIVENCIA", "Territorio Meio Ambiente e Comunidade": "PERTENCIMENTO", "Língua Portuguesa: Fundamentos, textos e sentidos": "BASE", "Matemática: Fundamentos e Resolução de Problemas": "BASE", "Corpo e movimento": "CONVIVENCIA", "Escovação+saída": "OUTRO", "Plantando Conexões": "PERTENCIMENTO", "Inventar e Criar": "PERTENCIMENTO", "Artes Plásticas": "PERTENCIMENTO", "Corpo e movimento - Teatro": "CONVIVENCIA", "Comunicação Expressão e participação - Fiscal do Sahy - Fique por Dentro": "AMPLIACAO", "Cidadania e Participação no mundo digital": "EMANCIPACAO", "CANOAGEM": "EMANCIPACAO", "Construindo a própria trajetória": "EMANCIPACAO", "Jogos Estratégias e desafios": "CONVIVENCIA", "Comunicação Expressão e participação": "AMPLIACAO", "XADREZ* PROJETO MAKER?": "EMANCIPACAO", "Voz da vila": "AMPLIACAO"};
+const diasOrd = ['SEG','TER','QUA','QUI','SEX'];
+const diasNome = {SEG:'Segunda',TER:'Terça',QUA:'Quarta',QUI:'Quinta',SEX:'Sexta'};
+const LABEL_TIPO = {intervalo:'Intervalo', rotina:'Escovação + saída', almoco:'Almoço'};
+const EIXO_STYLE_COR = {BASE:'#C8A2C8', CONVIVENCIA:'#73A186', PERTENCIMENTO:'#8EAADB', AMPLIACAO:'#FFC000', EMANCIPACAO:'#FFFFFF'};
+const EIXO_NOME = {BASE:'Base (Port./Mat.)', CONVIVENCIA:'Convivência', PERTENCIMENTO:'Pertencimento', AMPLIACAO:'Ampliação', EMANCIPACAO:'Emancipação'};
+const SEG_NOME = {'P. Infancia':'PRIMEIRA INFÂNCIA', 'Infancia':'INFÂNCIA', 'ADOLESCENCIA':'ADOLESCÊNCIA'};
+
+// ---- v6: semana-padrão do educador = 6 horários por dia (3 de manhã + 3 à tarde) ----
+// Cada segmento tem horários um pouco diferentes; cada oficina/rotina cai no horário-padrão
+// com o qual mais se sobrepõe. Horário sem nada = SUBS (livre para substituição/planejamento).
+const POS = [
+  {tu:'M', nome:'1º manhã', faixa:'7h50–8h40',   ini:470, fim:520},
+  {tu:'M', nome:'2º manhã', faixa:'8h40–9h30',   ini:520, fim:570},
+  {tu:'M', nome:'3º manhã', faixa:'9h30–11h00',  ini:570, fim:660},
+  {tu:'T', nome:'1º tarde', faixa:'13h50–15h10', ini:830, fim:910},
+  {tu:'T', nome:'2º tarde', faixa:'15h10–16h15', ini:910, fim:975},
+  {tu:'T', nome:'3º tarde', faixa:'16h15–17h00', ini:975, fim:1020}];
+// indisponibilidades (regras da v5): dia -> turnos em que NÃO trabalha
+const INDISP = {'DENNIS': {SEG:['M']}, 'MILENA': {SEG:['M'], SEX:['T']}, 'JULIA DUARTE': {SEX:['M','T']}};
+const OPCIONAIS = ['MARIA', 'LETICIA REINA', 'CLEVERSON'];
+function indisponivel(ed, di, pi) {
+  const r = INDISP[ed]; if (!r) return false;
+  const t = r[diasOrd[di]]; return !!(t && t.indexOf(POS[pi].tu) >= 0);
+}
+function posDe(time) {
+  const m = minutos(time); let best = -1, bo = 0;
+  POS.forEach((p, i) => { const o = Math.min(m[1], p.fim) - Math.max(m[0], p.ini); if (o > bo) { bo = o; best = i; } });
+  return best;
+}
+// ed -> { grade: {'di|pi': [itens]}, fora: [rotinas fora dos 6 horários], nM, nT, livres, indisp }
+function semanaPadrao() {
+  const occ = semanaPorEducador(), R = {};
+  EDUC.forEach(ed => {
+    const g = {}, fora = []; let nM = 0, nT = 0;
+    ['MANHA','TARDE'].forEach(tu => ((occ[ed] && occ[ed][tu]) || []).forEach(o => {
+      const pi = posDe(o.time);
+      if (pi < 0) { fora.push(o); return; }
+      (g[o.dia+'|'+pi] = g[o.dia+'|'+pi] || []).push(o);
+      if (!o.rotina) { if (POS[pi].tu === 'M') nM++; else nT++; }
+    }));
+    let livres = 0, indisp = 0;
+    for (let di = 0; di < 5; di++) for (let pi = 0; pi < POS.length; pi++) {
+      if (g[di+'|'+pi]) continue;
+      if (indisponivel(ed, di, pi)) indisp++; else livres++;
+    }
+    R[ed] = {grade: g, fora, nM, nT, livres, indisp};
+  });
+  return R;
+}
+function rotuloEd(e, SP) {
+  const s = SP[e]; if (!s) return e;
+  return e + ' (' + s.livres + ' livres)' + (OPCIONAIS.indexOf(e) >= 0 ? ' · opcional' : '');
+}
+
+// ---- rotinas da P. Infância: linha com o educador de cada dia (somente leitura) ----
+function rotinaRow(slot) {
+  let tr = '<tr><th class="hora">'+slot.time+'</th>';
+  slot.row.forEach(c => {
+    const eds = (c.eds||[]).join(' / ');
+    tr += '<td><div class="rotina-pi"><b>'+(c.rotina||'')+'</b><br>'
+       + (eds ? eds : '<span class="sem">sem educador</span>') + '</div></td>';
+  });
+  return tr + '</tr>';
+}
+// dica na célula: educador opcional que não coube (ex.: Julia no Inglês da P1)
+function opcHint(cell) {
+  return (cell.eds_opc_nao_usado && cell.eds_opc_nao_usado.length)
+    ? '<div class="opc-hint">'+cell.eds_opc_nao_usado.join('/')+' não coube (conflito)</div>' : '';
+}
+
+// ---- ocupação REAL (oficinas editáveis + rotinas), por sobreposição de horário ----
+function sobrepoe(a, b) { return a.some(x => b.some(y => x[0] < y[1] && y[0] < x[1])); }
+function ocupacoes() {
+  const L = [];
+  DATA.turmas.forEach((tur, ti) => tur.slots.forEach((slot, si) => {
+    if (slot.tipo === 'oficinas') {
+      slot.row.forEach((cell, di) => { const ck = ti+'|'+si+'|'+di; const ed = valSel(ck);
+        if (ed) L.push({ed, dia: diasOrd[di], ints: slot.ints, ck, txt: ed+': '+tur.key+' '+diasOrd[di]+' '+slot.time}); });
+    } else if (slot.tipo === 'rotina_pi') {
+      slot.row.forEach((cell, di) => (cell.eds||[]).forEach(ed =>
+        L.push({ed, dia: diasOrd[di], ints: slot.ints, ck: null, txt: ed+': '+tur.key+' '+diasOrd[di]+' '+slot.time+' ('+cell.rotina+')'})));
+    }
+  }));
+  return L;
+}
+
+function buildTurmas() {
+  const cont = document.getElementById('turmas');
+  const segs = {};
+  DATA.turmas.forEach((t, gti) => { (segs[t.segmento] = segs[t.segmento] || []).push(gti); });
+  Object.keys(segs).forEach(seg => {
+    const h = document.createElement('h2');
+    h.textContent = SEG_NOME[seg] || seg.toUpperCase();
+    h.style.cssText = 'width:100%;margin:10px 0 2px;border-bottom:2px solid #176437;';
+    cont.appendChild(h);
+    segs[seg].forEach(gti => {
+      const tur = DATA.turmas[gti];
+      const ti = gti;
+      const card = document.createElement('div');
+      card.className = 'card';
+      let tbl = '<table><tr><th class="hora">Horário</th>';
+      diasOrd.forEach(dd => tbl += '<th class="day">'+diasNome[dd]+'</th>');
+      tbl += '</tr>';
+      tur.slots.forEach((slot, si) => {
+        // slots que não são oficina: linha única de intervalo/rotina (só quando a turma tiver)
+        if (slot.tipo === 'rotina_pi') { tbl += rotinaRow(slot); return; }
+        if (slot.tipo !== 'oficinas') {
+          const label = LABEL_TIPO[slot.tipo] || slot.tipo || '';
+          tbl += '<tr><th class="hora">'+slot.time+'</th><td colspan="5" class="intervalo">'+label+'</td></tr>';
+          return;
+        }
+        tbl += '<tr><th class="hora">'+slot.time+'</th>';
+        slot.row.forEach((cell, di) => {
+          const ck = ti+'|'+si+'|'+di;
+          const eixo = cell.eixo || '';
+          let edOpts = '<option value="">—</option>' + EDUC.map(e => '<option value="'+e+'" '+(cell.eds[0]===e?'selected':'')+'>'+e+'</option>').join('');
+          let ofiOpts = OFICINAS.map(o => '<option value="'+o.replace(/"/g,'&quot;')+'" '+(o===cell.oficina?'selected':'')+'>'+o+'</option>').join('');
+          tbl += '<td><div class="cell eixo-'+eixo+'" id="cell-'+ck+'">'
+            + '<select class="ofi-sel" autocomplete="off" id="ofi-'+ck+'" data-ck="'+ck+'" onchange="ofiChanged(this.dataset.ck)">'+ofiOpts+'</select>'
+            + '<select autocomplete="off" id="sel-'+ck+'" data-ck="'+ck+'" onchange="edChanged(this.dataset.ck)">'+edOpts+'</select>'
+            + opcHint(cell) + '</div></td>';
+        });
+        tbl += '</tr>';
+      });
+      tbl += '</table>';
+      card.innerHTML = '<h3>'+tur.key+' <span class="turno">'+(tur.turno==='MATUTINO'?'MATUTINO':'VESPERTINO')+'</span></h3>' + tbl;
+      cont.appendChild(card);
+    });
+  });
+}
+
+function valSel(ck) { const s=document.getElementById('sel-'+ck); return s?s.value:''; }
+function valOfi(ck) { const s=document.getElementById('ofi-'+ck); return s?s.value:''; }
+
+function ofiChanged(ck) {
+  const sel = document.getElementById('ofi-'+ck);
+  if (!sel) return;
+  const ofi = sel.value;
+  const eixo = EIXO_OFICINA[ofi] || 'EMANCIPACAO';
+  const cell = document.getElementById('cell-'+ck);
+  cell.className = 'cell eixo-'+eixo;
+  revalidate();
+}
+
+function edChanged(ck) { revalidate(); }
+
+// ---- educadores LIVRES por horário (para células sem educador) ----
+function slotInfo(ck) {
+  const [ti, si, di] = ck.split('|').map(Number);
+  const tur = DATA.turmas[ti];
+  const slot = tur.slots[si];
+  return {tur, slot, cell: slot.row[di], dia: diasOrd[di]};
+}
+
+// educadores ocupados num dia/horário (por SOBREPOSIÇÃO), sem contar a própria célula
+function ocupadosEm(L, dia, ints, ckProprio) {
+  const s = new Set();
+  L.forEach(o => { if (o.dia === dia && o.ck !== ckProprio && sobrepoe(o.ints, ints)) s.add(o.ed); });
+  return s;
+}
+
+function atualizarEdLivres() {
+  const L = ocupacoes();
+  const SP = semanaPadrao();
+  document.querySelectorAll('select[id^="sel-"]').forEach(sel => {
+    const ck = sel.dataset.ck;
+    let info;
+    try { info = slotInfo(ck); } catch (e) { return; }
+    const ocup = ocupadosEm(L, info.dia, info.slot.ints, ck);
+    const atual = sel.value;
+    let opts = '<option value="">— (sem educador)</option>';
+    EDUC.forEach(e => {
+      // só mostra LIVRES no horário — mas SEMPRE mantém o já selecionado (mesmo em conflito)
+      if (!ocup.has(e) || e === atual) {
+        opts += '<option value="'+e+'">'+rotuloEd(e, SP)+'</option>';
+      }
+    });
+    sel.innerHTML = opts;
+    sel.value = atual;
+  });
+}
+
+// conflito = mesmo educador, mesmo dia, horários que se SOBREPÕEM (vale entre segmentos e com rotinas)
+function conflitos() {
+  const L = ocupacoes(), pares = [], cks = new Set(), linhas = new Set();
+  for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+    const a = L[i], b = L[j];
+    if (a.ed === b.ed && a.dia === b.dia && sobrepoe(a.ints, b.ints)) {
+      pares.push([a, b]);
+      if (a.ck) cks.add(a.ck); if (b.ck) cks.add(b.ck);
+      linhas.add(a.txt); linhas.add(b.txt);
+    }
+  }
+  return {unicas: pares.length, cks, linhas};
+}
+
+function revalidate() {
+  atualizarEdLivres();
+  document.querySelectorAll('.cell').forEach(c => c.classList.remove('conf'));
+  const res = conflitos();
+  res.cks.forEach(ck => { const el = document.getElementById('cell-'+ck); if (el) el.classList.add('conf'); });
+  document.getElementById('confResumo').innerHTML =
+    '<span style="color:'+(res.unicas===0?'#27ae60':'#e74c3c')+'">'+res.unicas+' conflito(s)</span>';
+  const ul = document.getElementById('confLista');
+  ul.innerHTML = res.unicas===0 ? '<li style="color:#27ae60">Nenhum conflito</li>'
+    : [...res.linhas].sort().map(x => '<li>'+x+'</li>').join('');
+  mostraCarga();
+  var pe = document.getElementById('porEducador');
+  if (pe && pe.style.display !== 'none') buildEducadores();
+  var se = document.getElementById('semEdCont');
+  if (se && se.style.display !== 'none') buildSemEd();
+}
+
+function mostraCarga() {
+  const SP = semanaPadrao();
+  let html = '<table class="carga-tab"><thead><tr>'
+    + '<th>Educador</th><th class="num">M</th><th class="num">T</th><th class="num">Total</th><th class="num">Livres</th>'
+    + '</tr></thead><tbody>';
+  EDUC.forEach(ed => {
+    const s = SP[ed], nM = s.nM, nT = s.nT;
+    const cor = s.livres <= 6 ? '#e74c3c' : '#1e8449';
+    html += '<tr><td>'+ed+(OPCIONAIS.indexOf(ed)>=0?'<span class="tag-opc">opcional</span>':'')+'</td><td class="num">'+nM+'</td><td class="num">'+nT+'</td><td class="num">'+(nM+nT)+'</td>'
+      + '<td class="num" style="color:'+cor+';font-weight:700">'+s.livres+'</td></tr>';
+  });
+  html += '</tbody></table>';
+  document.getElementById('carga').innerHTML = html;
+}
+
+function restaurar() {
+  if (confirm('Restaurar a grade inicial gerada? As alterações desta sessão serão perdidas.')) {
+    location.reload();
+  }
+}
+
+function calcSlotsSeg() {
+  var SLOTS_SEG = {};
+  DATA.turmas.forEach(function(t) {
+    var key = t.segmento + '|' + (t.turno==='MATUTINO'?'MANHA':'TARDE');
+    if (!SLOTS_SEG[key]) SLOTS_SEG[key] = t.slots.map(function(s){ return s.time; });
+  });
+  return SLOTS_SEG;
+}
+
+// "13h50 - 14h50" -> [830, 890] (minutos desde 0h)
+function minutos(t) {
+  return String(t).split('-').map(function(p){ var m = p.trim().split('h'); return (+m[0])*60 + (+(m[1]||0)); });
+}
+// Linhas da semana de um educador = os horários REAIS das oficinas dele, em ordem de início.
+// (Infância e Adolescência têm horários diferentes à tarde; cada oficina vai na linha do seu horário.)
+function linhasEducador(ocs) {
+  var times = [];
+  ocs.forEach(function(o){ if (times.indexOf(o.time) < 0) times.push(o.time); });
+  times.sort(function(a,b){ var ma=minutos(a), mb=minutos(b); return (ma[0]-mb[0]) || (ma[1]-mb[1]); });
+  var mapa = {};
+  ocs.forEach(function(o){ var k = o.dia+'|'+times.indexOf(o.time); (mapa[k] = mapa[k] || []).push(o); });
+  return {times: times, mapa: mapa};
+}
+
+// semana de cada educador: ed -> turno -> [oficinas (estado atual da aba Por turma) + rotinas da P. Infância]
+function semanaPorEducador() {
+  var occ = {};
+  function add(ed, tu, o) { occ[ed] = occ[ed] || {}; (occ[ed][tu] = occ[ed][tu] || []).push(o); }
+  DATA.turmas.forEach(function(tur, ti) {
+    var tu = tur.turno==='MATUTINO'?'MANHA':'TARDE';
+    tur.slots.forEach(function(slot, si) {
+      slot.row.forEach(function(cell, di) {
+        if (slot.tipo === 'rotina_pi') {
+          (cell.eds||[]).forEach(function(ed){
+            add(ed, tu, {dia: di, si: si, time: slot.time, turma: tur.key, seg: tur.segmento,
+                         oficina: '(rotina) ' + cell.rotina, eixo: '', rotina: true, ck: null});
+          });
+          return;
+        }
+        if (slot.tipo !== 'oficinas') return;
+        var ck = ti+'|'+si+'|'+di;
+        var ed = valSel(ck);
+        if (!ed) return;
+        var ofi = valOfi(ck) || cell.oficina;
+        add(ed, tu, {dia: di, si: si, time: slot.time, turma: tur.key, seg: tur.segmento,
+                     oficina: ofi, eixo: EIXO_OFICINA[ofi] || cell.eixo, ck: ck});
+      });
+    });
+  });
+  return occ;
+}
+
+function buildEducadores() {
+  var cont = document.getElementById('porEducador');
+  if (!cont) return;
+  cont.innerHTML = '';
+  var SLOTS_SEG = calcSlotsSeg();
+  var DIA_NOME = ['Seg','Ter','Qua','Qui','Sex'];
+  var SP = semanaPadrao();
+  var CONF = conflitos().cks;
+  var intro = document.createElement('div');
+  intro.style.cssText = 'width:100%;font-size:12.5px;color:#444;background:#fff;border:1px solid #cfd8e3;border-radius:8px;padding:8px 12px;';
+  intro.innerHTML = 'Semana de cada educador em <b>6 horários por dia</b> (3 de manhã e 3 à tarde). '
+    + 'Colorido = oficina que dá (turma, oficina e horário exato) | <span class="subs" style="padding:1px 6px">SUBS</span> = livre para substituir ou planejar | '
+    + '<span class="indisp" style="padding:1px 6px">indisponível</span> = não trabalha nesse turno. '
+    + 'Como cada segmento tem horários um pouco diferentes, a coluna da esquerda mostra a faixa aproximada.';
+  cont.appendChild(intro);
+  EDUC.forEach(function(ed) {
+    var s = SP[ed], g = s.grade;
+    var card = document.createElement('div');
+    card.className = 'card';
+    var h = '<h3>' + ed + (OPCIONAIS.indexOf(ed)>=0?'<span class="tag-opc">opcional</span>':'') + '</h3>';
+    h += '<div class="ed-resumo">Oficinas: <b>' + (s.nM + s.nT) + '</b> (manhã ' + s.nM + ' · tarde ' + s.nT + ')'
+      + ' &nbsp;|&nbsp; Livres (SUBS): <b class="' + (s.livres <= 6 ? 'pouco' : 'livre') + '">' + s.livres + '</b>'
+      + (s.indisp ? ' &nbsp;|&nbsp; Indisponível: ' + s.indisp : '') + '</div>';
+    h += '<table><tr><th class="hora">Horário</th>';
+    DIA_NOME.forEach(function(d){ h += '<th class="day">' + d + '</th>'; });
+    h += '</tr>';
+    POS.forEach(function(p, pi) {
+      if (pi === 3) h += '<tr><td colspan="6" class="intervalo">Almoço / planejamento</td></tr>';
+      h += '<tr><th class="hora">' + p.nome + '<br><span style="font-weight:400">' + p.faixa + '</span></th>';
+      DIA_NOME.forEach(function(_, di) {
+        var lst = g[di+'|'+pi];
+        if (lst) {
+          var nOfi = lst.filter(function(o){ return !o.rotina; }).length;
+          h += '<td>' + lst.map(function(o){
+            if (o.rotina) return '<div class="rotina-pi"><b>' + o.turma + '</b> ' + o.oficina.replace('(rotina) ','') + '<div class="ed-hora-cell">' + o.time + ' (rotina)</div></div>';
+            return '<div class="cell eixo-' + (o.eixo||'EMANCIPACAO') + ((CONF.has(o.ck) || nOfi>1)?' conf':'') + '"><div style="font-weight:700;font-size:11px">' + o.turma + '</div><div style="font-size:10px">' + o.oficina + '</div><div class="ed-hora-cell">' + o.time + '</div></div>';
+          }).join('') + '</td>';
+        } else if (indisponivel(ed, di, pi)) {
+          h += '<td><div class="indisp">indisponível</div></td>';
+        } else {
+          h += '<td><div class="subs">SUBS</div></td>';
+        }
+      });
+      h += '</tr>';
+    });
+    h += '</table>';
+    if (s.fora.length) {
+      h += '<div class="ed-outros"><b>Outras rotinas:</b> ' + s.fora.map(function(o){
+        return DIA_NOME[o.dia] + ' ' + o.time + ' ' + o.turma + ' (' + o.oficina.replace('(rotina) ','') + ')'; }).join(' · ') + '</div>';
+    }
+    card.innerHTML = h;
+    cont.appendChild(card);
+  });
+}
+
+function buildSemEd() {
+  const cont = document.getElementById('semEdCont');
+  if (!cont) return;
+  const OCC_L = ocupacoes();
+  const SP = semanaPadrao();
+  let nSem = 0;
+  DATA.turmas.forEach((tur, ti) => {
+    tur.slots.forEach((slot, si) => {
+      if (slot.tipo !== 'oficinas') return;
+      slot.row.forEach((cell, di) => {
+        const ck = ti+'|'+si+'|'+di;
+        if (!cell.oficina) return;
+        if (!valSel(ck)) nSem++;
+      });
+    });
+  });
+
+  let html = '<div style="width:100%;margin:0 0 10px;font-size:13px;color:#555;">'
+    + '<b>'+nSem+'</b> oficina(s) sem educador — células destacadas em roxo (mesmo layout da aba Por turma).</div>';
+  if (!nSem) {
+    cont.innerHTML = html + '<div style="background:#27ae60;color:#fff;border-radius:8px;padding:14px;font-weight:600;">✅ Nenhuma oficina sem educador!</div>';
+    return;
+  }
+
+  const segs = {};
+  DATA.turmas.forEach((t, gti) => { (segs[t.segmento] = segs[t.segmento] || []).push(gti); });
+  Object.keys(segs).forEach(seg => {
+    html += '<h2 style="width:100%;margin:10px 0 2px;border-bottom:2px solid #176437;">'+(SEG_NOME[seg] || seg.toUpperCase())+'</h2>';
+    segs[seg].forEach(gti => {
+      const tur = DATA.turmas[gti];
+      const ti = gti;
+      let tbl = '<table><tr><th class="hora">Horário</th>';
+      diasOrd.forEach(dd => tbl += '<th class="day">'+diasNome[dd]+'</th>');
+      tbl += '</tr>';
+      tur.slots.forEach((slot, si) => {
+        if (slot.tipo === 'rotina_pi') { tbl += rotinaRow(slot); return; }
+        if (slot.tipo !== 'oficinas') {
+          const label = LABEL_TIPO[slot.tipo] || slot.tipo || '';
+          tbl += '<tr><th class="hora">'+slot.time+'</th><td colspan="5" class="intervalo">'+label+'</td></tr>';
+          return;
+        }
+        tbl += '<tr><th class="hora">'+slot.time+'</th>';
+        slot.row.forEach((cell, di) => {
+          const ck = ti+'|'+si+'|'+di;
+          // SEMPRE lê o estado ATUAL da aba Por turma (fonte única), nunca o DATA original
+          const ofiAtual = valOfi(ck) || cell.oficina;
+          const edAtual = valSel(ck);
+          const eixo = EIXO_OFICINA[ofiAtual] || cell.eixo || 'EMANCIPACAO';
+          const semEd = !edAtual;
+          // célula em destaque (roxo) quando sem educador; senão esmaecida para dar contraste
+          let classe = 'cell eixo-'+eixo + (semEd ? ' semed-dest' : ' semed-dim');
+          let badge = semEd ? '<div class="semed-badge" style="background:'+EIXO_STYLE_COR[eixo]+';">SEM EDUC.</div>' : '';
+          // educadores: só os LIVRES no horário (+ o atual, sempre visível)
+          const ocup = ocupadosEm(OCC_L, diasOrd[di], slot.ints, ck);
+          let edOpts = '<option value="">— (sem educador)</option>' + EDUC.filter(e => !ocup.has(e) || e===edAtual)
+            .map(e => '<option value="'+e+'" '+(edAtual===e?'selected':'')+'>'+rotuloEd(e, SP)+'</option>').join('');
+          let ofiOpts = OFICINAS.map(o => '<option value="'+o.replace(/"/g,'&quot;')+'" '+(o===ofiAtual?'selected':'')+'>'+o+'</option>').join('');
+          // IDs próprios (prefixo se-) para não duplicar os IDs da aba Por turma
+          tbl += '<td><div class="'+classe+'" id="se-cell-'+ck+'">'
+            + badge
+            + '<select class="ofi-sel" autocomplete="off" id="se-ofi-'+ck+'" data-ck="'+ck+'" onchange="semEdOfi(this.dataset.ck, this.value)">'+ofiOpts+'</select>'
+            + '<select autocomplete="off" id="se-sel-'+ck+'" data-ck="'+ck+'" onchange="semEdEd(this.dataset.ck, this.value)">'+edOpts+'</select>'
+            + opcHint(cell) + '</div></td>';
+        });
+        tbl += '</tr>';
+      });
+      tbl += '</table>';  // sem isto o navegador joga o título da turma seguinte para cima desta tabela
+      html += '<div class="card" style="margin-top:8px;"><h3>'+tur.key+' <span class="turno">'+(tur.turno==='MATUTINO'?'MATUTINO':'VESPERTINO')+'</span></h3>' + tbl + '</div>';
+    });
+  });
+  cont.innerHTML = html;
+}
+
+// edições feitas na aba Sem educador gravam na aba Por turma (fonte única) e revalidam tudo
+function semEdOfi(ck, v) {
+  const s = document.getElementById('ofi-'+ck); if (!s) return;
+  s.value = v; ofiChanged(ck);
+}
+function semEdEd(ck, v) {
+  const s = document.getElementById('sel-'+ck); if (!s) return;
+  s.value = v; edChanged(ck);
+}
+
+function mostrarAba(aba) {
+  document.getElementById('turmas').style.display = (aba==='turmas') ? 'flex' : 'none';
+  document.getElementById('porEducador').style.display = (aba==='educ') ? 'flex' : 'none';
+  document.getElementById('semEdCont').style.display = (aba==='semed') ? 'flex' : 'none';
+  if (aba === 'educ') buildEducadores();
+  if (aba === 'semed') buildSemEd();
+}
+
+function escapeXml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+var NL = String.fromCharCode(10);
+function escapeXml2(s) {
+  var nlre = new RegExp(String.fromCharCode(10), 'g');
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(nlre,'&#10;');
+}
+
+function exportar() {
+  var EIXO_STYLE = {BASE:'base', CONVIVENCIA:'conv', PERTENCIMENTO:'pert', AMPLIACAO:'ampl', EMANCIPACAO:'eman'};
+  var STYLES =
+    '<Style ss:ID="titulo"><Font ss:Bold="1" ss:Size="14"/><Interior ss:Color="#176437" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/></Borders></Style>'
+    + '<Style ss:ID="turma"><Font ss:Bold="1" ss:Size="12"/><Interior ss:Color="#DDE7F0" ss:Pattern="Solid"/><Alignment ss:Horizontal="Left" ss:Vertical="Center"/><Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/></Borders></Style>'
+    + '<Style ss:ID="cab"><Font ss:Bold="1"/><Interior ss:Color="#DDE7F0" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>'
+    + '<Style ss:ID="hora"><Font ss:Bold="1"/><Alignment ss:Vertical="Top"/><Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>'
+    + '<Style ss:ID="cel"><Alignment ss:WrapText="1" ss:Vertical="Top"/><Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>'
+    + '<Style ss:ID="conv"><Interior ss:Color="#73A186" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Top"/><Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>'
+    + '<Style ss:ID="pert"><Interior ss:Color="#8EAADB" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Top"/><Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>'
+    + '<Style ss:ID="ampl"><Interior ss:Color="#FFC000" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Top"/><Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>'
+    + '<Style ss:ID="base"><Interior ss:Color="#C8A2C8" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Top"/><Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>'
+    + '<Style ss:ID="eman"><Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Top"/><Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>';
+
+  // ---------- ABA 1: GRADE ----------
+  var g = '<Worksheet ss:Name="Grade 2027"><Table>';
+  g += '<Column ss:Width="90"/><Column ss:Width="160"/><Column ss:Width="160"/><Column ss:Width="160"/><Column ss:Width="160"/><Column ss:Width="160"/>';
+  g += '<Row ss:Height="30"><Cell ss:MergeAcross="5" ss:StyleID="titulo"><Data ss:Type="String">GRADE 2027 — VERDESCOLA</Data></Cell></Row>';
+  DATA.turmas.forEach(function(tur, ti) {
+    var tx = tur.key + '  (' + (tur.turno==='MATUTINO'?'Matutino':'Vespertino') + ')';
+    g += '<Row ss:Height="22"><Cell ss:MergeAcross="5" ss:StyleID="turma"><Data ss:Type="String">' + escapeXml2(tx) + '</Data></Cell></Row>';
+    g += '<Row ss:Height="18"><Cell ss:StyleID="cab"><Data ss:Type="String">Horario</Data></Cell>'
+      + ['Segunda','Terça','Quarta','Quinta','Sexta'].map(function(d){ return '<Cell ss:StyleID="cab"><Data ss:Type="String">' + d + '</Data></Cell>'; }).join('')
+      + '</Row>';
+    tur.slots.forEach(function(slot, si) {
+      var lab = LABEL_TIPO[slot.tipo] || '';
+      if (slot.tipo === 'rotina_pi') {   // rotina da P. Infância: educador de cada dia
+        g += '<Row ss:Height="30"><Cell ss:StyleID="hora"><Data ss:Type="String">' + escapeXml2(slot.time) + '</Data></Cell>'
+          + slot.row.map(function(c){ var e = (c.eds||[]).join(' / ') || 'sem educador';
+              return '<Cell ss:StyleID="cel"><Data ss:Type="String">' + escapeXml2(c.rotina + NL + e) + '</Data></Cell>'; }).join('')
+          + '</Row>';
+        return;
+      }
+      if (slot.tipo !== 'oficinas') {
+        g += '<Row ss:Height="20"><Cell ss:StyleID="hora"><Data ss:Type="String">' + escapeXml2(slot.time) + '</Data></Cell>'
+          + '<Cell ss:MergeAcross="4" ss:StyleID="cab"><Data ss:Type="String">' + escapeXml2(lab) + '</Data></Cell></Row>';
+        return;
+      }
+      g += '<Row ss:Height="60"><Cell ss:StyleID="hora"><Data ss:Type="String">' + escapeXml2(slot.time) + '</Data></Cell>';
+      slot.row.forEach(function(cell, di) {
+        var ck = ti+'|'+si+'|'+di;
+        var ofi = valOfi(ck);
+        var ed = valSel(ck);
+        var eixo = EIXO_OFICINA[ofi] || (cell.eixo || 'EMANCIPACAO');
+        var st = EIXO_STYLE[eixo] || 'cel';
+        var txt = ofi || '';
+        if (ed) txt += NL + ed;
+        g += '<Cell ss:StyleID="' + st + '"><Data ss:Type="String">' + escapeXml2(txt) + '</Data></Cell>';
+      });
+      g += '</Row>';
+    });
+    g += '<Row ss:Height="8"><Cell/></Row>';
+  });
+  g += '</Table></Worksheet>';
+
+  // ---------- ABA 2: POR EDUCADOR (6 horários por dia; livre = SUBS) ----------
+  var BORDA = '<Borders><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders>';
+  STYLES += '<Style ss:ID="subs"><Font ss:Bold="1" ss:Color="#1E8449"/><Interior ss:Color="#E8F8EE" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/>' + BORDA + '</Style>'
+         + '<Style ss:ID="indisp"><Font ss:Italic="1" ss:Color="#999999"/><Interior ss:Color="#ECECEC" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/>' + BORDA + '</Style>';
+  var DIA_NOME = ['Seg','Ter','Qua','Qui','Sex'];
+  var SP = semanaPadrao();
+  var p = '<Worksheet ss:Name="Por educador"><Table>';
+  p += '<Column ss:Width="110"/><Column ss:Width="160"/><Column ss:Width="160"/><Column ss:Width="160"/><Column ss:Width="160"/><Column ss:Width="160"/>';
+  p += '<Row ss:Height="30"><Cell ss:MergeAcross="5" ss:StyleID="titulo"><Data ss:Type="String">POR EDUCADOR — OFICINAS E HORÁRIOS LIVRES (SUBS)</Data></Cell></Row>';
+  EDUC.forEach(function(ed) {
+    var s = SP[ed], g = s.grade;
+    var tit = ed + (OPCIONAIS.indexOf(ed)>=0 ? ' (opcional)' : '') + '   |   Oficinas: ' + (s.nM + s.nT) + ' (manhã ' + s.nM + ', tarde ' + s.nT + ')   |   Livres (SUBS): ' + s.livres + (s.indisp ? '   |   Indisponível: ' + s.indisp : '');
+    p += '<Row ss:Height="22"><Cell ss:MergeAcross="5" ss:StyleID="turma"><Data ss:Type="String">' + escapeXml2(tit) + '</Data></Cell></Row>';
+    p += '<Row ss:Height="18"><Cell ss:StyleID="cab"><Data ss:Type="String">Horario</Data></Cell>'
+      + ['Segunda','Terça','Quarta','Quinta','Sexta'].map(function(d){ return '<Cell ss:StyleID="cab"><Data ss:Type="String">' + d + '</Data></Cell>'; }).join('')
+      + '</Row>';
+    POS.forEach(function(pp, pi) {
+      if (pi === 3) p += '<Row ss:Height="16"><Cell ss:StyleID="hora"><Data ss:Type="String"></Data></Cell><Cell ss:MergeAcross="4" ss:StyleID="cab"><Data ss:Type="String">Almoço / planejamento</Data></Cell></Row>';
+      p += '<Row ss:Height="48"><Cell ss:StyleID="hora"><Data ss:Type="String">' + escapeXml2(pp.nome + NL + pp.faixa) + '</Data></Cell>';
+      DIA_NOME.forEach(function(_, di) {
+        var lst = g[di+'|'+pi];
+        if (lst) {
+          var of1 = lst.filter(function(o){ return !o.rotina; })[0];
+          var st = of1 ? (EIXO_STYLE[of1.eixo] || 'cel') : 'cel';
+          p += '<Cell ss:StyleID="' + st + '"><Data ss:Type="String">' + escapeXml2(lst.map(function(o){
+            return o.turma + ' | ' + o.oficina.replace('(rotina) ','') + (o.rotina ? ' (rotina)' : '') + NL + o.time; }).join(NL + '// ')) + '</Data></Cell>';
+        } else if (indisponivel(ed, di, pi)) {
+          p += '<Cell ss:StyleID="indisp"><Data ss:Type="String">indisponível</Data></Cell>';
+        } else {
+          p += '<Cell ss:StyleID="subs"><Data ss:Type="String">SUBS</Data></Cell>';
+        }
+      });
+      p += '</Row>';
+    });
+    if (s.fora.length) {
+      p += '<Row ss:Height="18"><Cell ss:MergeAcross="5" ss:StyleID="cel"><Data ss:Type="String">' + escapeXml2('Outras rotinas: ' + s.fora.map(function(o){ return DIA_NOME[o.dia] + ' ' + o.time + ' ' + o.turma + ' (' + o.oficina.replace('(rotina) ','') + ')'; }).join(' · ')) + '</Data></Cell></Row>';
+    }
+    p += '<Row ss:Height="8"><Cell/></Row>';
+  });
+  p += '</Table></Worksheet>';
+
+  var xml = '<?xml version="1.0" encoding="UTF-8"?>';
+  xml += '<?mso-application progid="Excel.Sheet"?>';
+  xml += '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">';
+  xml += '<Styles>' + STYLES + '</Styles>';
+  xml += g + p;
+  xml += '</Workbook>';
+  var blob = new Blob(['﻿' + xml], {type:'application/vnd.ms-excel'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'grade2027_v6_teste.xls';
+  a.click();
+}
+
+buildTurmas();
+revalidate();
+</script></body></html>
