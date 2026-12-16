@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficinas de férias 2027</title>
+<meta name="claude:search" content="Escala de educadores das oficinas de férias em duas tabelas, Infância e Adolescência, de segunda a sexta, semana a semana, com duas oficinas de manhã e duas à tarde. Mostra a dupla de cada dia, uma aba com quem está livre e os dias em que cada núcleo fica livre junto para planejar, e outra com quantos dias e oficinas cada educador tem. Tem botão para baixar em Excel (.xlsx) com uma aba por segmento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a12);--ink:light-dark(#10231a,#e6f1ea);--mut:light-dark(#4d6157,#9fb5a8);--band:#0f5132;--line:light-dark(#d5e2da,#24392d);--soft:light-dark(#eef6f1,#12261b);--nuc:light-dark(#d6f0df,#1d4a31);--off:light-dark(#f1f1ef,#1a1f1c);--ado:light-dark(#dbe6fb,#1c2c4d);--adoink:light-dark(#1d3f8a,#a9c2f5);--hi:light-dark(#0f5132,#8fd8ae);--acc:#e0115f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;padding-bottom:0}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Red Hat Display",system-ui,sans-serif;margin:0 0 10px}
+h2{font:700 24px/1.15 "Red Hat Display",system-ui,sans-serif;margin:0 0 6px}
+header p{margin:0;max-width:72ch;opacity:.92}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
+button{font:600 16px "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#xlsx{background:#fff;color:var(--band)}
+#msg{font-size:15px}
+nav{display:flex;gap:6px;margin-top:22px;overflow-x:auto}
+nav button{background:transparent;color:#fff;border-radius:8px 8px 0 0;opacity:.85;flex:none}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.intro{color:var(--mut);margin:0 0 14px;max-width:80ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mut);margin:0 0 16px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)}
+.lg-n::before{background:var(--nuc)}.lg-o::before{background:var(--off)}.lg-a::before{background:var(--ado)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;margin-bottom:22px;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--soft);font-weight:600}
+.sem thead th:first-child{background:var(--band);color:#fff;width:200px}
+tbody th{font-weight:600;color:var(--mut)}
+td.n{background:var(--nuc)}
+td.o{background:var(--off);color:var(--mut);font-style:italic}
+.tag{display:block;font-size:13px;font-weight:600;color:var(--hi)}
+.livre{min-width:820px}
+.livre th:nth-child(1){width:130px}.livre th:nth-child(2){width:190px}.livre th:nth-child(3){width:170px}.livre th:nth-child(4),.livre th:nth-child(5){width:96px}
+.livre td.num{font:700 20px "Red Hat Display",system-ui,sans-serif}
+.livre td.num.big{color:var(--hi)}
+.strip{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.strip i{height:22px;border-radius:3px;background:var(--off);border:1px solid var(--line)}
+.strip i.i{background:var(--nuc);border-color:transparent}
+.strip i.a{background:var(--ado);border-color:transparent}
+.nw{white-space:nowrap}
+h3{font:700 20px/1.2 "Red Hat Display",system-ui,sans-serif;margin:22px 0 10px}
+.liv{display:block}
+table.cont{min-width:0;max-width:720px}
+.cont td.num,.cont th:not(:first-child){text-align:center}
+.cont td.num{font:700 20px "Red Hat Display",system-ui,sans-serif}
+.nota{font-size:14px;color:var(--mut)}
+footer{color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Oficinas de férias 2027</h1>
+<p>Escala de educadores de 12 de janeiro a 12 de fevereiro, em duas tabelas: Infância e Adolescência. Em cada uma, por dia, os mesmos educadores fazem as 2 oficinas da manhã e as 2 da tarde.</p>
+<div class="bar"><button id="xlsx" type="button">Baixar em Excel (.xlsx)</button><span id="msg" role="status"></span></div>
+<nav role="tablist" aria-label="Seções">
+<button role="tab" id="t-infancia" data-v="infancia" aria-selected="true">Infância</button>
+<button role="tab" id="t-adolescencia" data-v="adolescencia" aria-selected="false">Adolescência</button>
+<button role="tab" id="t-quem-esta-livre" data-v="quem-esta-livre" aria-selected="false">Quem está livre (Núcleos)</button>
+<button role="tab" id="t-oficinas-por-educador" data-v="oficinas-por-educador" aria-selected="false">Oficinas por educador</button>
+</nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+<section id="v-infancia" role="tabpanel" aria-labelledby="t-infancia">
+<h2>Infância</h2>
+<p class="intro">Uma dupla de educadores da infância por dia. As duplas mudam todo dia, para todo mundo trabalhar com todo mundo.</p>
+<div class="legend"><span class="lg-o">Sem oficina</span></div>
+<div id="sem-inf"></div>
+</section>
+<section id="v-adolescencia" role="tabpanel" aria-labelledby="t-adolescencia" hidden>
+<h2>Adolescência</h2>
+<p class="intro">Uma dupla de educadores da adolescência por dia. As duplas mudam todo dia, para todo mundo trabalhar com todo mundo.</p>
+<div class="legend"><span class="lg-o">Sem oficina</span></div>
+<div id="sem-ado"></div>
+</section>
+<section id="v-quem-esta-livre" role="tabpanel" aria-labelledby="t-quem-esta-livre" hidden>
+<h2>Quem está livre</h2>
+<p class="intro">Mesma grade, mas em cada dia aparecem os educadores do segmento que não estão em oficina naquele dia. Serginho e Pamela atuam nos dois segmentos e aparecem nas duas tabelas quando estão livres.</p>
+<div class="legend"><span class="lg-n">Núcleo livre junto (todos do núcleo sem oficina)</span><span class="lg-o">Sem oficina</span></div>
+<h3>Núcleos livres juntos</h3>
+<p class="intro">Dias em que todos os educadores do núcleo estão sem oficina e podem se reunir para planejar o próximo ano. Cada núcleo tem pelo menos um dia assim em cada uma das semanas 1 a 4.</p>
+<div id="liv-nuc"></div>
+<h3>Infância</h3>
+<div id="liv-inf"></div>
+<h3>Adolescência</h3>
+<div id="liv-ado"></div>
+</section>
+<section id="v-oficinas-por-educador" role="tabpanel" aria-labelledby="t-oficinas-por-educador" hidden>
+<h2>Oficinas por educador</h2>
+<p class="intro" id="opi"></p>
+<div class="scroll"><table class="cont"><thead><tr><th>Educador</th><th>Dias de oficina</th><th>Oficinas</th><th>Dias livres</th><th>Dias livres com o núcleo</th></tr></thead><tbody id="cont"></tbody></table></div>
+</section>
+</div></main>
+<footer class="band"><div class="wrap" id="rod"></div></footer>
+
+<script>
+{
+const DATA = {"versao": 10, "tabelas": {"inf": [{"data": "2027-01-12", "nucleo": null, "educadores": ["Débora", "Marcela"]}, {"data": "2027-01-13", "nucleo": null, "educadores": ["Isadora", "Júlia"]}, {"data": "2027-01-14", "nucleo": null, "educadores": ["Ananda", "Milena"]}, {"data": "2027-01-15", "nucleo": null, "educadores": ["Débora", "Júlia"]}, {"data": "2027-01-18", "nucleo": null, "educadores": ["Isadora", "Marcela"]}, {"data": "2027-01-19", "nucleo": null, "educadores": ["Ananda", "Júlia"]}, {"data": "2027-01-21", "nucleo": null, "educadores": ["Milena", "Pamela"]}, {"data": "2027-01-22", "nucleo": null, "educadores": ["Débora", "Isadora"]}, {"data": "2027-01-25", "nucleo": null, "educadores": ["Ananda", "Marcela"]}, {"data": "2027-01-26", "nucleo": null, "educadores": ["Júlia", "Milena"]}, {"data": "2027-01-27", "nucleo": null, "educadores": ["Débora", "Pamela"]}, {"data": "2027-01-28", "nucleo": null, "educadores": ["Isadora", "Milena"]}, {"data": "2027-01-29", "nucleo": null, "educadores": ["Júlia", "Marcela"]}, {"data": "2027-02-01", "nucleo": null, "educadores": ["Ananda", "Débora"]}, {"data": "2027-02-02", "nucleo": null, "educadores": ["Marcela", "Milena"]}, {"data": "2027-02-03", "nucleo": null, "educadores": ["Isadora", "Serginho"]}, {"data": "2027-02-04", "nucleo": null, "educadores": ["Ananda", "Júlia"]}, {"data": "2027-02-05", "nucleo": null, "educadores": ["Marcela", "Serginho"]}, {"data": "2027-02-11", "nucleo": null, "educadores": ["Débora", "Milena"]}, {"data": "2027-02-12", "nucleo": null, "educadores": ["Ananda", "Isadora"]}], "ado": [{"data": "2027-01-12", "nucleo": null, "educadores": ["Daniel", "Denis"]}, {"data": "2027-01-13", "nucleo": null, "educadores": ["Davidson", "Serginho"]}, {"data": "2027-01-14", "nucleo": null, "educadores": ["Denis", "Pamela"]}, {"data": "2027-01-15", "nucleo": null, "educadores": ["Cleverson", "Serginho"]}, {"data": "2027-01-18", "nucleo": null, "educadores": ["Davidson", "Denis"]}, {"data": "2027-01-19", "nucleo": null, "educadores": ["Cleverson", "Daniel"]}, {"data": "2027-01-21", "nucleo": null, "educadores": ["Denis", "Serginho"]}, {"data": "2027-01-22", "nucleo": null, "educadores": ["Daniel", "Davidson"]}, {"data": "2027-01-25", "nucleo": null, "educadores": ["Rafaele", "Serginho"]}, {"data": "2027-01-26", "nucleo": null, "educadores": ["Cleverson", "Denis"]}, {"data": "2027-01-27", "nucleo": null, "educadores": ["Daniel", "Rafaele"]}, {"data": "2027-01-28", "nucleo": null, "educadores": ["Cleverson", "Davidson"]}, {"data": "2027-01-29", "nucleo": null, "educadores": ["Pamela", "Rafaele"]}, {"data": "2027-02-01", "nucleo": null, "educadores": ["Daniel", "Serginho"]}, {"data": "2027-02-02", "nucleo": null, "educadores": ["Davidson", "Rafaele"]}, {"data": "2027-02-03", "nucleo": null, "educadores": ["Cleverson", "Denis"]}, {"data": "2027-02-04", "nucleo": null, "educadores": ["Daniel", "Pamela"]}, {"data": "2027-02-05", "nucleo": null, "educadores": ["Denis", "Rafaele"]}, {"data": "2027-02-11", "nucleo": null, "educadores": ["Davidson", "Pamela"]}, {"data": "2027-02-12", "nucleo": null, "educadores": ["Cleverson", "Rafaele"]}]}, "nucleos": [{"nome": "Núcleo 1", "membros": ["Ananda", "Cleverson", "Serginho"]}, {"nome": "Núcleo 2", "membros": ["Débora", "Marcela", "Isadora"]}, {"nome": "Núcleo 3", "membros": ["Davidson", "Rafaele"]}, {"nome": "Núcleo 4", "membros": ["Daniel", "Júlia"]}, {"nome": "Núcleo 5", "membros": ["Milena", "Denis"]}], "pessoas": ["Ananda", "Cleverson", "Daniel", "Davidson", "Denis", "Débora", "Isadora", "Júlia", "Marcela", "Milena", "Pamela", "Rafaele", "Serginho"], "sem_oficina": ["2027-01-20", "2027-02-08", "2027-02-09", "2027-02-10"]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dm = d => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const juntar = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' e ' + a[a.length-1];
+const MOTIVO = {'2027-01-20':'Sem oficina (feriado)','2027-02-08':'Sem oficina (Carnaval)','2027-02-09':'Sem oficina (Carnaval)','2027-02-10':'Sem oficina (Cinzas)'};
+const ROT = ['Manhã · Oficinas 1 e 2', 'Tarde · Oficinas 3 e 4'];
+const TAB = {inf:'Infância', ado:'Adolescência'};
+const DIAS = DATA.tabelas.inf.map(d => d.data);
+const NDIAS = DIAS.length;
+
+function semanasDe(lista) {
+  const porData = Object.fromEntries(lista.map(d => [d.data, d]));
+  const ini = parse(lista[0].data), fim = parse(lista[lista.length-1].data);
+  const out = [];
+  let seg = new Date(ini); seg.setDate(seg.getDate() - (seg.getDay() + 6) % 7);
+  while (seg <= fim) {
+    const ds = [];
+    for (let i = 0; i < 5; i++) {
+      const d = new Date(seg); d.setDate(seg.getDate() + i);
+      const k = iso(d), it = porData[k];
+      let tipo, txt, nuc = '';
+      if (it) { tipo = it.nucleo ? 'n' : 'm'; txt = juntar(it.educadores); nuc = it.nucleo || ''; }
+      else if (d < ini || d > fim) { tipo = 'f'; txt = 'Fora do período'; }
+      else { tipo = 'o'; txt = MOTIVO[k] || 'Sem oficina'; }
+      ds.push({d, tipo, txt, nuc});
+    }
+    out.push(ds);
+    seg.setDate(seg.getDate() + 7);
+  }
+  return out;
+}
+const SEMS = {inf: semanasDe(DATA.tabelas.inf), ado: semanasDe(DATA.tabelas.ado)};
+const vazio = x => x.tipo === 'o' || x.tipo === 'f';
+
+for (const t of ['inf','ado']) {
+  document.getElementById('sem-' + t).innerHTML = SEMS[t].map((s, i) => `
+<div class="scroll"><table class="sem">
+<thead><tr><th>Semana ${i+1}</th>${s.map(x => `<th>${WD[x.d.getDay()]} ${dm(x.d)}</th>`).join('')}</tr></thead>
+<tbody>${ROT.map(r => `<tr><th>${r}</th>${s.map(x => vazio(x) ? `<td class="o">${esc(x.txt)}</td>`
+  : `<td${x.tipo==='n'?' class="n"':''}>${esc(x.txt)}${x.nuc?`<span class="tag">${esc(x.nuc)} junto</span>`:''}</td>`).join('')}</tr>`).join('')}
+</tbody></table></div>`).join('');
+}
+
+// quem está livre (por segmento)
+const MEMB = {
+  inf: ['Ananda','Débora','Isadora','Júlia','Marcela','Milena','Pamela','Serginho'],
+  ado: ['Cleverson','Daniel','Davidson','Denis','Pamela','Rafaele','Serginho'],
+};
+const ocup = {};
+for (const t of ['inf','ado']) DATA.tabelas[t].forEach(d => d.educadores.forEach(p => { (ocup[d.data] ||= new Set()).add(p); }));
+for (const t of ['inf','ado']) {
+  document.getElementById('liv-' + t).innerHTML = SEMS[t].map((s, i) => `
+<div class="scroll"><table class="sem">
+<thead><tr><th>Semana ${i+1}</th>${s.map(x => `<th>${WD[x.d.getDay()]} ${dm(x.d)}</th>`).join('')}</tr></thead>
+<tbody><tr><th>Livres no dia</th>${s.map(x => vazio(x) ? `<td class="o">${esc(x.txt)}</td>`
+  : `<td>${MEMB[t].filter(p => !ocup[iso(x.d)]?.has(p)).map(p => `<span class="liv">${esc(p)}</span>`).join('')}</td>`).join('')}</tr></tbody>
+</table></div>`).join('');
+}
+// núcleos livres juntos
+const nucLivres = s => DATA.nucleos.filter(n => n.membros.every(p => !ocup[s]?.has(p)));
+document.getElementById('liv-nuc').innerHTML = SEMS.inf.map((s, i) => `
+<div class="scroll"><table class="sem">
+<thead><tr><th>Semana ${i+1}</th>${s.map(x => `<th>${WD[x.d.getDay()]} ${dm(x.d)}</th>`).join('')}</tr></thead>
+<tbody><tr><th>Núcleos livres</th>${s.map(x => {
+  if (vazio(x)) return `<td class="o">${esc(x.txt)}</td>`;
+  const ns = nucLivres(iso(x.d));
+  return ns.length ? `<td class="n">${ns.map(n => `<span class="tag">${esc(n.nome)}</span><span class="liv nota">${esc(juntar(n.membros))}</span>`).join('')}</td>` : `<td class="nota">Nenhum</td>`;
+}).join('')}</tr></tbody>
+</table></div>`).join('');
+document.getElementById('rod').textContent = `${NDIAS} dias de oficina · sem oficina em 20/01 (feriado), 08 e 09/02 (Carnaval) e 10/02 (Cinzas).`;
+
+// abas (hash)
+// contagem por educador
+const CONT = [...DATA.pessoas].sort((a, b) => a.localeCompare(b, 'pt-BR')).map(p => {
+  const n = DIAS.filter(s => ocup[s]?.has(p)).length;
+  const nu = DATA.nucleos.find(x => x.membros.includes(p));
+  const jn = nu ? DIAS.filter(s => nu.membros.every(m => !ocup[s]?.has(m))).length : '—';
+  return {p, n, of: n * 4, liv: NDIAS - n, jn};
+});
+document.getElementById('cont').innerHTML = CONT.map(c => `<tr><td><b>${esc(c.p)}</b></td><td class="num">${c.n}</td><td class="num">${c.of}</td><td class="num">${c.liv}</td><td class="num">${c.jn}</td></tr>`).join('');
+document.getElementById('opi').textContent = `Em ordem alfabética. Dos ${NDIAS} dias de oficina, quantos cada educador trabalha, quantos fica livre e em quantos o núcleo inteiro está livre junto. Cada dia de oficina são 4 oficinas (2 de manhã e 2 à tarde). Pamela não tem núcleo.`;
+
+const VIEWS = ['infancia','adolescencia','quem-esta-livre','oficinas-por-educador'];
+function mostra() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'infancia';
+  VIEWS.forEach(x => { document.getElementById('v-' + x).hidden = x !== v; document.getElementById('t-' + x).setAttribute('aria-selected', String(x === v)); });
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.v; mostra(); }));
+window.addEventListener('hashchange', mostra);
+mostra();
+
+// ---------- XLSX (escrito à mão: zip sem compressão + XML) ----------
+const CRC = (() => { const t = new Uint32Array(256); for (let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (const x of b) c = CRC[(c^x)&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+function zip(files) {
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  for (const [name, txt] of files) {
+    const nb = enc.encode(name), db = enc.encode(txt), crc = crc32(db);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true);
+    h.setUint32(14,crc,true); h.setUint32(18,db.length,true); h.setUint32(22,db.length,true); h.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(h.buffer), nb, db);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true);
+    c.setUint32(16,crc,true); c.setUint32(20,db.length,true); c.setUint32(24,db.length,true); c.setUint16(28,nb.length,true); c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer), nb);
+    off += 30 + nb.length + db.length;
+  }
+  const csize = cen.reduce((a,b)=>a+b.length,0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,csize,true); e.setUint32(16,off,true);
+  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const x = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COL = 'ABCDEF';
+
+function folha(t) {
+  // estilos: 1 título, 2 subtítulo, 3 cab. semana, 4 cab. dia, 5 rótulo, 6 nomes, 7 núcleo, 8 sem oficina, 9 nota núcleo
+  const rows = [], merges = [], alt = {};
+  const add = (cells, h) => { rows.push(cells); if (h) alt[rows.length] = h; };
+  add([[1, `Oficinas de férias 2027 · ${TAB[t]}`]], 30); merges.push('A1:F1');
+  add([[2, 'De 12/01 a 12/02/2027. Por dia: 2 oficinas de manhã e 2 à tarde, com os mesmos educadores o dia todo.']], 20); merges.push('A2:F2');
+  add([[2, 'Uma dupla por dia, que muda todo dia. Sem oficina em 20/01 (feriado), 08 e 09/02 (Carnaval) e 10/02 (Cinzas).']], 20); merges.push('A3:F3');
+  add([]);
+  SEMS[t].forEach((s, i) => {
+    add([[3, `Semana ${i+1}`], ...s.map(v => [4, `${WD[v.d.getDay()]} ${dm(v.d)}`])], 22);
+    ROT.forEach(r => add([[5, r], ...s.map(v => vazio(v) ? [8, v.txt] : [v.tipo==='n'?7:6, v.txt])], 22));
+    add([]);
+  });
+  const larg = [0,0,0,0,0,0];
+  rows.forEach((r, ri) => { if (ri < 3) return; r.forEach(([st, tx], ci) => { larg[ci] = Math.max(larg[ci], [...String(tx)].length * (st>=3&&st<=5?1.12:1.04)); }); });
+  const dia = Math.max(...larg.slice(1)); for (let i = 1; i < 6; i++) larg[i] = dia;
+  const cols = larg.map((w, i) => `<col min="${i+1}" max="${i+1}" width="${Math.ceil(w + 4)}" customWidth="1"/>`).join('');
+  const data = rows.map((r, ri) => `<row r="${ri+1}"${alt[ri+1]?` ht="${alt[ri+1]}" customHeight="1"`:''}>${r.map(([st, tx], ci) =>
+    `<c r="${COL[ci]}${ri+1}" s="${st}" t="inlineStr"><is><t>${x(tx)}</t></is></c>`).join('')}</row>`).join('');
+  return {n: rows.length, xml: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+<sheetViews><sheetView workbookViewId="0" showGridLines="0"${t==='inf'?' tabSelected="1"':''}/></sheetViews>
+<sheetFormatPr defaultRowHeight="18"/><cols>${cols}</cols><sheetData>${data}</sheetData>
+<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>
+<printOptions horizontalCentered="1"/>
+<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/>
+<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`};
+}
+
+function planilha() {
+  const fi = folha('inf'), fa = folha('ado');
+  // aba 3: oficinas por educador (estilos: 1 título, 2 subtítulo, 4 cabeçalho, 5 nome, 6 número)
+  const r3 = [[[1, 'Oficinas de férias 2027 · Oficinas por educador']], [[2, `${NDIAS} dias de oficina. Cada dia: 4 oficinas.`]], [],
+    [[4, 'Educador'], [4, 'Dias de oficina'], [4, 'Oficinas'], [4, 'Dias livres'], [4, 'Dias livres com o núcleo']],
+    ...CONT.map(c => [[5, c.p], [6, c.n], [6, c.of], [6, c.liv], [6, c.jn]])];
+  const w3 = [Math.max(...CONT.map(c => [...c.p].length)) * 1.15 + 6, 18, 14, 14, 28];
+  const fc = {n: r3.length, xml: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+<sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>
+<sheetFormatPr defaultRowHeight="20"/><cols>${w3.map((w, i) => `<col min="${i+1}" max="${i+1}" width="${Math.ceil(w)}" customWidth="1"/>`).join('')}</cols>
+<sheetData>${r3.map((r, ri) => `<row r="${ri+1}"${ri===0?' ht="30" customHeight="1"':ri>=3?' ht="22" customHeight="1"':''}>${r.map(([st, v], ci) =>
+  typeof v === 'number' ? `<c r="${COL[ci]}${ri+1}" s="${st}"><v>${v}</v></c>` : `<c r="${COL[ci]}${ri+1}" s="${st}" t="inlineStr"><is><t>${x(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData>
+<mergeCells count="2"><mergeCell ref="A1:E1"/><mergeCell ref="A2:E2"/></mergeCells>
+<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`};
+  const brd = '<border><left style="thin"><color rgb="FFB9CDBF"/></left><right style="thin"><color rgb="FFB9CDBF"/></right><top style="thin"><color rgb="FFB9CDBF"/></top><bottom style="thin"><color rgb="FFB9CDBF"/></bottom><diagonal/></border>';
+  const fill = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="7">
+<font><sz val="11"/><color rgb="FF10231A"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="16"/><color rgb="FF0F5132"/><name val="Calibri"/><family val="2"/></font>
+<font><sz val="10"/><color rgb="FF4D6157"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="11"/><color rgb="FF10231A"/><name val="Calibri"/><family val="2"/></font>
+<font><i/><sz val="10"/><color rgb="FF6B6B6B"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="10"/><color rgb="FF0F5132"/><name val="Calibri"/><family val="2"/></font>
+</fonts>
+<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('0F5132')}${fill('E3F0E8')}${fill('CDEBD8')}${fill('EFEFEC')}</fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${brd}</borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="10">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" indent="1"/></xf>
+<xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" indent="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="5" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="6" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+  const ws = 'application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml';
+  return zip([
+    ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${ws}"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="${ws}"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="${ws}"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets><sheet name="Infância" sheetId="1" r:id="rId1"/><sheet name="Adolescência" sheetId="2" r:id="rId2"/><sheet name="Oficinas por educador" sheetId="3" r:id="rId4"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">'Infância'!$A$1:$F$${fi.n}</definedName><definedName name="_xlnm.Print_Area" localSheetId="1">'Adolescência'!$A$1:$F$${fa.n}</definedName><definedName name="_xlnm.Print_Area" localSheetId="2">'Oficinas por educador'!$A$1:$E$${fc.n}</definedName></definedNames></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/></Relationships>`],
+    ['xl/styles.xml', styles],
+    ['xl/worksheets/sheet1.xml', fi.xml],
+    ['xl/worksheets/sheet2.xml', fa.xml],
+    ['xl/worksheets/sheet3.xml', fc.xml],
+  ]);
+}
+window.__planilha = planilha;
+
+const NOME = 'Oficinas de ferias 2027 - Infancia e Adolescencia.xlsx';
+const msg = document.getElementById('msg');
+document.getElementById('xlsx').addEventListener('click', async () => {
+  const blob = planilha();
+  msg.textContent = '';
+  try {
+    const dl = window.claude?.use ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({filename: NOME, data: blob}); msg.textContent = 'Planilha salva.'; return; }
+    if (window.claude?.use) { msg.textContent = 'O download não está disponível nesta visualização.'; return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = NOME; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) {
+    msg.textContent = e?.code === 'declined' ? 'Download cancelado.' : 'Não foi possível baixar agora. Tente de novo.';
+  }
+});
+}
+</script>
+</body>
+</html>
